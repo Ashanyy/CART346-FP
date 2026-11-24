@@ -1,20 +1,60 @@
 {
-  "title": "Title of the piece",
-  "group": "Group name",
-  "theme": "Theme of the piece",
-  "members": ["First Last", "First Last", "First Last"],
-  "credit": "All sounds recorded by the group.",
+  "title": "LIFE.",
+  "group": "??",
+  "theme": "The body, Amplified",
+  "members": [
+    "Emile Bedard",
+    "Matia Paki",
+    "Kai Mercier"
+  ],
+  "credit": "All sounds recorded by the group. *** NEED TO MODIFY THIS",
   "groups": 3,
   "sounds": {
-    "drone": "audio/drone.mp3",
-    "rain": "audio/rain.mp3"
+    "dabo": "audio/dabo.wav",
+    "zipper-puller": "audio/C02-S05-Zipper-Puller.wav",
+    "joint-crack": "audio/C10-S02-JointCrack.wav",
+    "knuckles": "audio/C02-S02-Knuckles.wav",
+    "baby-cry": "audio/babyCry.wav",
+    "blood-vessels": "audio/bloodVessels.wav",
+    "doppler": "audio/doppler.wav",
+    "organs": "audio/C10-S04-organs.wav",
+    "hum": "audio/C10-S04-Hum.wav",
+    "heartbeat": "audio/C10-S01-Heartbeat_FAV.wav",
+    "snoring-dog": "audio/C01-S04-snoring-dog.wav",
+    "microwave-beep": "audio/C02-S03-Microwave-Beep.wav",
+    "breathing": "audio/C10-S05-Breathing.wav"
   },
   "events": [
-    { "at": "0:00", "groups": "AB", "play": "drone", "ratio": 1.002, "fade": 10 },
-    { "at": "0:30", "spread": 1.004, "glide": 30 },
-    { "at": "1:00", "groups": "C", "play": "rain", "ratio": 1.01, "fade": 20, "level": 0.7 },
-    { "at": "2:00", "ratio": 1.0, "glide": 30 },
-    { "at": "2:40", "stop": "all", "fade": 20 }
+    {
+      "at": "0:00",
+      "groups": "AB",
+      "play": "drone",
+      "ratio": 1.002,
+      "fade": 10
+    },
+    {
+      "at": "0:30",
+      "spread": 1.004,
+      "glide": 30
+    },
+    {
+      "at": "1:00",
+      "groups": "C",
+      "play": "rain",
+      "ratio": 1.01,
+      "fade": 20,
+      "level": 0.7
+    },
+    {
+      "at": "2:00",
+      "ratio": 1.0,
+      "glide": 30
+    },
+    {
+      "at": "2:40",
+      "stop": "all",
+      "fade": 20
+    }
   ],
   "end": "3:00"
 }
