@@ -3,47 +3,155 @@
   "group": "Group name",
   "theme": "Theme of the piece",
   "members": [
-    "First Last",
-    "First Last",
-    "First Last"
+    "Aran Scherzer",
+    "Xueyi Xia",
+    "Ashany Sithat"
   ],
   "credit": "All sounds recorded by the group.",
-  "groups": 3,
+  "groups": 4,
   "sounds": {
-    "drone": "audio/drone.mp3",
-    "rain": "audio/rain.mp3"
+    "xiaxueyi00-eng/C10-S01-Footsteps": "audio/C10-S01-Footsteps.wav",
+    "xiaxueyi00-eng/C10-S02-clock-ticking": "audio/C10-S02-clock-ticking.wav",
+    "xiaxueyi00-eng/C10-S03-rain": "audio/C10-S03-rain.wav",
+    "xiaxueyi00-eng/C10-S04-time-warp": "audio/C10-S04-time-warp.wav",
+    "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV": "audio/C10-S05-sci-fi-ambient_FAV.wav",
+    "xiaxueyi00-eng/Wind": "audio/Wind.wav"
   },
   "events": [
     {
-      "at": "0:00",
-      "groups": "AB",
-      "play": "drone",
-      "ratio": 1.002,
-      "fade": 10
+      "at": "3:30",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S03-rain",
+      "loop": false,
+      "ratio": 1.0,
+      "fade": 2,
+      "level": 0.5
     },
     {
-      "at": "0:30",
-      "spread": 1.004,
-      "glide": 30
+      "at": "3:35",
+      "groups": "A",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "level": 0.6
     },
     {
-      "at": "1:00",
+      "at": "3:39",
+      "groups": "B",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "level": 0.6
+    },
+    {
+      "at": "3:40",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/Wind",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 10,
+      "level": 0.35
+    },
+    {
+      "at": "3:43",
       "groups": "C",
-      "play": "rain",
-      "ratio": 1.01,
-      "fade": 20,
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
       "level": 0.7
     },
     {
-      "at": "2:00",
-      "ratio": 1.0,
-      "glide": 30
+      "at": "3:47",
+      "groups": "D",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "level": 0.7
     },
     {
-      "at": "2:40",
+      "at": "3:50",
+      "groups": "all",
+      "stop": "xiaxueyi00-eng/C10-S03-rain",
+      "fade": 3
+    },
+    {
+      "at": "3:55",
+      "groups": "AB",
+      "play": "xiaxueyi00-eng/C10-S02-clock-ticking",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 5,
+      "level": 0.5
+    },
+    {
+      "at": "4:15",
+      "spread": 1.02,
+      "glide": 15
+    },
+    {
+      "at": "4:25",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV",
+      "loop": true,
+      "ratio": 1.03,
+      "fade": 8,
+      "level": 0.6
+    },
+    {
+      "at": "4:40",
+      "spread": 1.06,
+      "glide": 10
+    },
+    {
+      "at": "4:45",
+      "groups": "CD",
+      "stop": "xiaxueyi00-eng/Wind",
+      "fade": 10
+    },
+    {
+      "at": "4:45",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 0.7,
+      "level": 0.8
+    },
+    {
+      "at": "5:00",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 0.7,
+      "level": 0.8
+    },
+    {
+      "at": "5:15",
+      "groups": "AB",
+      "stop": "xiaxueyi00-eng/C10-S02-clock-ticking",
+      "fade": 8
+    },
+    {
+      "at": "5:15",
+      "spread": 1.0,
+      "glide": 15
+    },
+    {
+      "at": "5:20",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/Wind",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 10,
+      "level": 0.35
+    },
+    {
+      "at": "6:05",
+      "groups": "CD",
+      "stop": "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV",
+      "fade": 10
+    },
+    {
+      "at": "6:20",
+      "groups": "all",
       "stop": "all",
-      "fade": 20
+      "fade": 10
     }
   ],
-  "end": "3:00"
+  "end": "10:00"
 }

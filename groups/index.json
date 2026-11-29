@@ -29,6 +29,18 @@
         "Gabriel Vigliensoni"
       ],
       "example": true
+    },
+    {
+      "path": "beautiful-failure",
+      "title": "Beautiful Failure",
+      "group": "Beautiful Failure",
+      "theme": "Beautiful Failure",
+      "members": [
+        "	Aran Scherzer",
+        "Xueyi Xia",
+        "Ashany Sithat"
+      ],
+      "example": false
     }
   ]
 }
