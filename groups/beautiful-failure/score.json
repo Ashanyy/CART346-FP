@@ -1,7 +1,7 @@
 {
-  "title": "Title of the piece",
-  "group": "Group name",
-  "theme": "Theme of the piece",
+  "title": "Fractured Time",
+  "group": "Beautiful Failure",
+  "theme": "Finding beauty in chaos, imperfection, and failure",
   "members": [
     "Aran Scherzer",
     "Xueyi Xia",
@@ -10,12 +10,12 @@
   "credit": "All sounds recorded by the group.",
   "groups": 4,
   "sounds": {
-    "xiaxueyi00-eng/C10-S01-Footsteps": "audio/C10-S01-Footsteps.wav",
-    "xiaxueyi00-eng/C10-S02-clock-ticking": "audio/C10-S02-clock-ticking.wav",
-    "xiaxueyi00-eng/C10-S03-rain": "audio/C10-S03-rain.wav",
-    "xiaxueyi00-eng/C10-S04-time-warp": "audio/C10-S04-time-warp.wav",
-    "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV": "audio/C10-S05-sci-fi-ambient_FAV.wav",
-    "xiaxueyi00-eng/Wind": "audio/Wind.wav"
+    "xiaxueyi00-eng/C10-S01-Footsteps": "audio/xiaxueyi00-eng/C10-S01-Footsteps.wav",
+    "xiaxueyi00-eng/C10-S02-clock-ticking": "audio/xiaxueyi00-eng/C10-S02-clock-ticking.wav",
+    "xiaxueyi00-eng/C10-S03-rain": "audio/xiaxueyi00-eng/C10-S03-rain.wav",
+    "xiaxueyi00-eng/C10-S04-time-warp": "audio/xiaxueyi00-eng/C10-S04-time-warp.wav",
+    "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV": "audio/xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV.wav",
+    "xiaxueyi00-eng/Wind": "audio/xiaxueyi00-eng/Wind.wav"
   },
   "events": [
     {
@@ -89,28 +89,46 @@
       "groups": "CD",
       "play": "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV",
       "loop": true,
-      "ratio": 1.03,
-      "fade": 8,
-      "level": 0.6
+      "ratio": 1.06,
+      "fade": 5,
+      "level": 0.75
+    },
+    {
+      "at": "4:35",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "ratio": 1.08,
+      "level": 0.8
     },
     {
       "at": "4:40",
-      "spread": 1.06,
-      "glide": 10
-    },
-    {
-      "at": "4:45",
-      "groups": "CD",
-      "stop": "xiaxueyi00-eng/Wind",
-      "fade": 10
+      "spread": 1.12,
+      "glide": 5
     },
     {
       "at": "4:45",
       "groups": "all",
       "play": "xiaxueyi00-eng/C10-S04-time-warp",
       "loop": false,
-      "ratio": 0.7,
+      "ratio": 1.0,
+      "level": 0.75
+    },
+    {
+      "at": "4:53",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 1.08,
       "level": 0.8
+    },
+    {
+      "at": "5:00",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 1.15,
+      "level": 0.9
     },
     {
       "at": "5:00",
@@ -119,6 +137,14 @@
       "loop": false,
       "ratio": 0.7,
       "level": 0.8
+    },
+    {
+      "at": "5:08",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "ratio": 1.1,
+      "level": 0.85
     },
     {
       "at": "5:15",
@@ -133,12 +159,30 @@
     },
     {
       "at": "5:20",
-      "groups": "all",
+      "groups": "AB",
+      "play": "xiaxueyi00-eng/C10-S03-rain",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 5,
+      "level": 0.5
+    },
+    {
+      "at": "5:25",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/C10-S03-rain",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 5,
+      "level": 0.5
+    },
+    {
+      "at": "5:30",
+      "groups": "CD",
       "play": "xiaxueyi00-eng/Wind",
       "loop": true,
       "ratio": 1.0,
       "fade": 10,
-      "level": 0.35
+      "level": 0.2
     },
     {
       "at": "6:05",
