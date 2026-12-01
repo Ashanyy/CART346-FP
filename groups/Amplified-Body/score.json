@@ -1,20 +1,380 @@
 {
-  "title": "Title of the piece",
-  "group": "Group name",
-  "theme": "Theme of the piece",
-  "members": ["First Last", "First Last", "First Last"],
-  "credit": "All sounds recorded by the group.",
-  "groups": 3,
+  "title": "LIFE.",
+  "group": "#groupnumber",
+  "theme": "The body, Amplified",
+  "members": [
+    "Emile Bedard",
+    "Matia Paki",
+    "Kai Mercier"
+  ],
+  "credit": "Sounds recorded, found and synthesized by the group",
+  "groups": 4,
   "sounds": {
-    "drone": "audio/drone.mp3",
-    "rain": "audio/rain.mp3"
+    "dabo": "audio/dabo.wav",
+    "zipper-puller": "audio/C02-S05-Zipper-Puller.wav",
+    "joint-crack": "audio/C10-S02-JointCrack.wav",
+    "knuckles": "audio/C02-S02-Knuckles.wav",
+    "baby-cry": "audio/babyCry.wav",
+    "blood-vessels": "audio/bloodVessels.wav",
+    "doppler": "audio/doppler.wav",
+    "organs": "audio/C10-S04-organs.wav",
+    "hum": "audio/C10-S04-Hum.wav",
+    "heartbeat": "audio/C10-S01-Heartbeat_FAV.wav",
+    "snoring-dog": "audio/C01-S04-snoring-dog.wav",
+    "microwave-beep": "audio/C02-S03-Microwave-Beep.wav",
+    "gong": "audio/C03-S01-reversing.wav",
+    "slow-heartbeat": "audio/slowerHeartbeat.wav",
+    "breath": "audio/C10-S05-Breathing.wav"
   },
   "events": [
-    { "at": "0:00", "groups": "AB", "play": "drone", "ratio": 1.002, "fade": 10 },
-    { "at": "0:30", "spread": 1.004, "glide": 30 },
-    { "at": "1:00", "groups": "C", "play": "rain", "ratio": 1.01, "fade": 20, "level": 0.7 },
-    { "at": "2:00", "ratio": 1.0, "glide": 30 },
-    { "at": "2:40", "stop": "all", "fade": 20 }
+    {
+      "at": "0:00",
+      "groups": "A",
+      "play": "hum",
+      "fade": 5,
+      "level": 0.4
+    },
+    {
+      "at": "0:10",
+      "groups": "A",
+      "stop": "hum",
+      "fade": 5
+    },
+    {
+      "at": "0:13",
+      "groups": "BD",
+      "play": "hum",
+      "fade": 5,
+      "level": 0.7,
+      "ratio": 1.3,
+      "glide": 3
+    },
+    {
+      "at": "0:30",
+      "groups": "B",
+      "stop": "hum",
+      "fade": 5
+    },
+    {
+      "at": "0:08",
+      "groups": "C",
+      "play": "hum",
+      "fade": 5,
+      "level": 0.5,
+      "ratio": 1.01,
+      "glide": 5
+    },
+    {
+      "at": "0:22",
+      "groups": "CD",
+      "stop": "hum",
+      "fade": 5
+    },
+    {
+      "at": "0:33",
+      "groups": "all",
+      "play": "doppler",
+      "fade": 30,
+      "level": 0.8,
+      "ratio": 1.03,
+      "glide": 20
+    },
+    {
+      "at": "1:10",
+      "groups": "all",
+      "stop": "doppler",
+      "fade": 0
+    },
+    {
+      "at": "01:12",
+      "groups": "B",
+      "play": "baby-cry",
+      "loop": false,
+      "level": 1
+    },
+    {
+      "at": "01:19",
+      "groups": "D",
+      "play": "baby-cry",
+      "loop": false,
+      "level": 1,
+      "ratio": 0.86
+    },
+    {
+      "at": "01:23",
+      "groups": "A",
+      "play": "baby-cry",
+      "loop": false,
+      "level": 1,
+      "ratio": 1.08
+    },
+    {
+      "at": "01:28",
+      "groups": "B",
+      "play": "baby-cry",
+      "loop": false,
+      "level": 1,
+      "ratio": 1.12
+    },
+    {
+      "at": "1:25",
+      "groups": "AB",
+      "play": "slow-heartbeat",
+      "fade": 10,
+      "level": 1,
+      "ratio": 1.03,
+      "spread": 1.1
+    },
+    {
+      "at": "1:40",
+      "groups": "AB",
+      "stop": "slow-heartbeat",
+      "fade": 10
+    },
+    {
+      "at": "1:35",
+      "groups": "CD",
+      "play": "heartbeat",
+      "fade": 10,
+      "level": 1,
+      "spread": 1.05
+    },
+    {
+      "at": "1:45",
+      "groups": "CD",
+      "fade": 2,
+      "level": 1,
+      "spread": 1
+    },
+    {
+      "at": "2:00",
+      "groups": "CD",
+      "stop": "heartbeat",
+      "fade": 4
+    },
+    {
+      "at": "1:50",
+      "groups": "C",
+      "play": "dabo",
+      "fade": 2,
+      "level": 1,
+      "ratio": 1,
+      "glide": 10
+    },
+    {
+      "at": "02:10",
+      "groups": "B",
+      "play": "knuckles",
+      "loop": false,
+      "level": 1,
+      "ratio": 1.1
+    },
+    {
+      "at": "2:20",
+      "groups": "C",
+      "stop": "dabo",
+      "fade": 40
+    },
+    {
+      "at": "2:14",
+      "groups": "C",
+      "ratio": 1.13
+    },
+    {
+      "at": "02:21",
+      "groups": "D",
+      "play": "knuckles",
+      "loop": false,
+      "level": 1,
+      "ratio": 1.1
+    },
+    {
+      "at": "2:25",
+      "groups": "C",
+      "ratio": 1.5
+    },
+    {
+      "at": "2:32",
+      "groups": "C",
+      "ratio": 1.01
+    },
+    {
+      "at": "2:30",
+      "groups": "B",
+      "play": "organs",
+      "ratio": 3.5,
+      "level": 0.6,
+      "fade": 18
+    },
+    {
+      "at": "2:43",
+      "groups": "B",
+      "ratio": 2.2,
+      "level": 0.9,
+      "fade": 6
+    },
+    {
+      "at": "2:50",
+      "groups": "B",
+      "ratio": 4,
+      "level": 0.7,
+      "fade": 10
+    },
+    {
+      "at": "3:15",
+      "groups": "B",
+      "ratio": 0.5,
+      "level": 0.1,
+      "fade": 6
+    },
+    {
+      "at": "2:27",
+      "groups": "AD",
+      "play": "hum",
+      "ratio": 1.02,
+      "spread": 1.04,
+      "level": 0.9,
+      "fade": 30
+    },
+    {
+      "at": "03:02",
+      "groups": "A",
+      "play": "baby-cry",
+      "loop": false,
+      "level": 1,
+      "ratio": 1.1
+    },
+    {
+      "at": "03:00",
+      "groups": "BD",
+      "play": "knuckles",
+      "loop": true,
+      "level": 1,
+      "ratio": 1.1,
+      "fade": 10
+    },
+    {
+      "at": "03:18",
+      "groups": "C",
+      "play": "baby-cry",
+      "loop": false,
+      "level": 1,
+      "ratio": 0.9
+    },
+    {
+      "at": "03:30",
+      "groups": "BD",
+      "ratio": 0.87,
+      "level": 1,
+      "fade": 12
+    },
+    {
+      "at": "3:10",
+      "groups": "B",
+      "stop": "organs",
+      "fade": 25
+    },
+    {
+      "at": "3:30",
+      "groups": "all",
+      "stop": "all",
+      "fade": 12
+    },
+    {
+      "at": "7:30",
+      "groups": "AD",
+      "play": "slow-heartbeat",
+      "fade": 8,
+      "level": 0.55
+    },
+    {
+      "at": "7:52",
+      "groups": "B",
+      "play": "gong",
+      "ratio": 0.85,
+      "fade": 5,
+      "level": 0.5
+    },
+    {
+      "at": "8:10",
+      "groups": "C",
+      "play": "breath",
+      "ratio": 0.95,
+      "fade": 6,
+      "level": 0.3
+    },
+    {
+      "at": "8:26",
+      "groups": "BC",
+      "play": "slow-heartbeat",
+      "fade": 6,
+      "level": 0.5
+    },
+    {
+      "at": "8:42",
+      "groups": "AD",
+      "stop": "slow-heartbeat",
+      "fade": 6
+    },
+    {
+      "at": "8:46",
+      "groups": "D",
+      "play": "gong",
+      "ratio": 0.75,
+      "fade": 6,
+      "level": 0.55
+    },
+    {
+      "at": "9:00",
+      "groups": "B",
+      "stop": "gong",
+      "fade": 5
+    },
+    {
+      "at": "9:04",
+      "groups": "C",
+      "stop": "breath",
+      "fade": 5
+    },
+    {
+      "at": "9:08",
+      "groups": "AB",
+      "play": "breath",
+      "ratio": 0.9,
+      "fade": 6,
+      "level": 0.25
+    },
+    {
+      "at": "9:15",
+      "spread": 1.004,
+      "glide": 20
+    },
+    {
+      "at": "9:20",
+      "groups": "D",
+      "stop": "gong",
+      "fade": 5
+    },
+    {
+      "at": "9:24",
+      "groups": "all",
+      "play": "gong",
+      "ratio": 0.7,
+      "fade": 8,
+      "level": 0.45
+    },
+    {
+      "at": "9:38",
+      "groups": "AB",
+      "stop": "breath",
+      "fade": 8
+    },
+    {
+      "at": "9:48",
+      "groups": "all",
+      "stop": "all",
+      "fade": 12
+    }
   ],
-  "end": "3:00"
+  "end": "10:00"
 }

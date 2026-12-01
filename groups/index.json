@@ -31,12 +31,26 @@
       "example": true
     },
     {
+      "path": "Amplified-Body",
+      "title": "LIFE.",
+      "group": "The Body, Amplified",
+      "theme": "The Body, Amplified",
+      "members": [
+        "Emile Bedard",
+        "Kai Mercier",
+        "Matia Paki"
+      ],
+      "example": false
+    },
+    {
       "path": "La-Bestia",
       "title": "La Bestia Desatada",
       "group": "La Bestia Group",
       "theme": "Imaginary Species",
       "members": [
-        "Alex Chardon", "Jake Hayduk", "Kai Maquivar"
+        "Alex Chardon",
+        "Jake Hayduk",
+        "Kai Maquivar"
       ],
       "example": false
     }
