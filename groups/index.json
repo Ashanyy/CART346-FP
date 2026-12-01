@@ -88,6 +88,18 @@
         "Kai Maquivar"
       ],
       "example": false
+    },
+    {
+      "path": "non-existent-speech",
+      "title": "BeyondWords",
+      "group": "Swagulicious",
+      "theme": "A language no one speaks",
+      "members": [
+        "Simon Medalssy",
+        "Ash Oest O'Leary",
+        "Sama Hojabri"
+      ],
+      "example": false
     }
   ]
 }
