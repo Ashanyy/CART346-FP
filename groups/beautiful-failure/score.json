@@ -21,12 +21,12 @@
     "ashanyy/C10-S01-Brooding": "audio/ashanyy/C10-S01-Brooding.wav",
     "ashanyy/C10-S02-Gong": "audio/ashanyy/C10-S02-Gong.wav",
     "ashanyy/C10-S03-Wind": "audio/ashanyy/C10-S03-Wind.wav",
-    "ashanyy/C10-S03-bowl": "audio/ashanyy/C10-S03-bowl.wav",
-    "ashanyy/C10-S04-Pole": "audio/ashanyy/C10-S04-Pole.wav",
-    "ashanyy/C10-S04-wave": "audio/ashanyy/C10-S04-wave.wav",
-    "ashanyy/C10-S05-Rocks_FAV": "audio/ashanyy/C10-S05-Rocks_FAV.wav",
-    "ashanyy/clock-ticking": "audio/ashanyy/clock-ticking.wav",
-    "ashanyy/rain": "audio/ashanyy/rain.wav"
+    "C10-S03-bowl": "audio/ashanyy/C10-S03-bowl.wav",
+    "C10-S04-Pole": "audio/ashanyy/C10-S04-Pole.wav",
+    "C10-S04-wave": "audio/ashanyy/C10-S04-wave.wav",
+    "C10-S05-Rocks_FAV": "audio/ashanyy/C10-S05-Rocks_FAV.wav",
+    "clock-ticking": "audio/ashanyy/clock-ticking.wav",
+    "rain": "audio/ashanyy/rain.wav"
   },
   "events": [
     {
