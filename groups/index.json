@@ -39,6 +39,17 @@
         "Alex Chardon", "Jake Hayduk", "Kai Maquivar"
       ],
       "example": false
+    },
+      "path": "Amplified-Body",
+      "title": "LIFE.",
+      "group": "The Body, Amplified",
+      "theme": "The Body, Amplified",
+      "members": [
+        "Emile Bedard",
+        "Kai Mercier",
+        "Matia Paki"
+      ],
+      "example": false
     }
   ]
 }
