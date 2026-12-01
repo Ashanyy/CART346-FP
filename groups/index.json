@@ -43,6 +43,18 @@
       "example": false
     },
     {
+      "path": "beautifulfailure",
+      "title": "Fractured Time",
+      "group": "Beautiful Failure",
+      "theme": "Finding beauty in chaos, imperfection, and failure",
+      "members": [
+        "Aran Scherzer",
+        "Xueyi Xia",
+        "Ashany Sithat"
+      ],
+      "example": false
+    },
+    {
       "path": "foreign-device",
       "title": "Coffee Machine Life",
       "group": "Foreign Device",

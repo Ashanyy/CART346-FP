@@ -1,20 +1,853 @@
 {
-  "title": "Title of the piece",
-  "group": "Group name",
-  "theme": "Theme of the piece",
-  "members": ["First Last", "First Last", "First Last"],
+  "title": "Fractured Time",
+  "group": "Beautiful Failure",
+  "theme": "Finding beauty in chaos, imperfection, and failure",
+  "members": [
+    "Aran Scherzer",
+    "Xueyi Xia",
+    "Ashany Sithat"
+  ],
   "credit": "All sounds recorded by the group.",
-  "groups": 3,
+  "groups": 4,
   "sounds": {
-    "drone": "audio/drone.mp3",
-    "rain": "audio/rain.mp3"
+    "xiaxueyi00-eng/C10-S01-Footsteps": "audio/xiaxueyi00-eng/C10-S01-Footsteps.wav",
+    "xiaxueyi00-eng/C10-S02-clock-ticking": "audio/xiaxueyi00-eng/C10-S02-clock-ticking.wav",
+    "xiaxueyi00-eng/C10-S03-rain": "audio/xiaxueyi00-eng/C10-S03-rain.wav",
+    "xiaxueyi00-eng/C10-S04-time-warp": "audio/xiaxueyi00-eng/C10-S04-time-warp.wav",
+    "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV": "audio/xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV.wav",
+    "xiaxueyi00-eng/Wind": "audio/xiaxueyi00-eng/Wind.wav",
+    "C08-S02-Suffocate": "audio/ashanyy/C08-S02-Suffocate.wav",
+    "C08-S03-Buzz": "audio/ashanyy/C08-S03-Buzz.wav",
+    "C10-S01-Brooding": "audio/ashanyy/C10-S01-Brooding.wav",
+    "C10-S02-Gong": "audio/ashanyy/C10-S02-Gong.wav",
+    "C10-S03-Wind": "audio/ashanyy/C10-S03-Wind.wav",
+    "C10-S03-bowl": "audio/ashanyy/C10-S03-bowl.wav",
+    "C10-S04-Pole": "audio/ashanyy/C10-S04-Pole.wav",
+    "C10-S04-wave": "audio/ashanyy/C10-S04-wave.wav",
+    "C10-S05-Rocks_FAV": "audio/ashanyy/C10-S05-Rocks_FAV.wav",
+    "clock-ticking": "audio/ashanyy/clock-ticking.wav",
+    "rain": "audio/ashanyy/rain.wav",
+    "demo/calm-pad": "audio/scherzeraran/calm-pad.wav",
+    "demo/singing-bowl": "audio/scherzeraran/bowl.wav",
+    "demo/bell": "audio/scherzeraran/bell.wav",
+    "demo/bell-broken": "audio/scherzeraran/bell-broken.wav",
+    "demo/wave": "audio/scherzeraran/wave.wav",
+    "demo/Harsh-rain": "audio/scherzeraran/Harsh-rain.wav",
+    "demo/water-drip": "audio/scherzeraran/drip.wav",
+    "demo/swell": "audio/scherzeraran/swell.wav"
   },
   "events": [
-    { "at": "0:00", "groups": "AB", "play": "drone", "ratio": 1.002, "fade": 10 },
-    { "at": "0:30", "spread": 1.004, "glide": 30 },
-    { "at": "1:00", "groups": "C", "play": "rain", "ratio": 1.01, "fade": 20, "level": 0.7 },
-    { "at": "2:00", "ratio": 1.0, "glide": 30 },
-    { "at": "2:40", "stop": "all", "fade": 20 }
+    {
+      "at": "0:00",
+      "spread": 1.0
+    },
+    {
+      "at": "0:00",
+      "groups": "all",
+      "play": "demo/calm-pad",
+      "ratio": 1.01,
+      "fade": 20,
+      "level": 0.45
+    },
+    {
+      "at": "0:20",
+      "groups": "AB",
+      "play": "demo/singing-bowl",
+      "ratio": 1.0,
+      "fade": 12,
+      "level": 0.3
+    },
+    {
+      "at": "0:40",
+      "groups": "A",
+      "play": "demo/bell",
+      "loop": false,
+      "level": 0.5
+    },
+    {
+      "at": "0:46",
+      "groups": "B",
+      "play": "demo/bell",
+      "loop": false,
+      "level": 0.5
+    },
+    {
+      "at": "0:52",
+      "groups": "C",
+      "play": "demo/bell",
+      "loop": false,
+      "level": 0.5
+    },
+    {
+      "at": "0:58",
+      "groups": "D",
+      "play": "demo/bell",
+      "loop": false,
+      "level": 0.5
+    },
+    {
+      "at": "1:05",
+      "groups": "CD",
+      "play": "demo/wave",
+      "ratio": 1.0,
+      "fade": 10,
+      "level": 0.35
+    },
+    {
+      "at": "1:10",
+      "groups": "CD",
+      "play": "demo/singing-bowl",
+      "ratio": 1.0,
+      "fade": 10,
+      "level": 0.3
+    },
+    {
+      "at": "1:25",
+      "spread": 1.002,
+      "glide": 30
+    },
+    {
+      "at": "1:40",
+      "groups": "CD",
+      "play": "demo/Harsh-rain",
+      "ratio": 1.0,
+      "fade": 20,
+      "level": 0.2
+    },
+    {
+      "at": "1:45",
+      "groups": "AB",
+      "play": "demo/water-drip",
+      "ratio": 1.01,
+      "fade": 6,
+      "level": 0.4
+    },
+    {
+      "at": "2:05",
+      "groups": "CD",
+      "play": "demo/water-drip",
+      "ratio": 1.03,
+      "fade": 5,
+      "level": 0.45
+    },
+    {
+      "at": "2:05",
+      "groups": "AB",
+      "stop": "demo/singing-bowl",
+      "fade": 15
+    },
+    {
+      "at": "2:15",
+      "groups": "AB",
+      "play": "demo/wave",
+      "ratio": 1.005,
+      "fade": 10,
+      "level": 0.4
+    },
+    {
+      "at": "2:30",
+      "groups": "A",
+      "play": "demo/bell-broken",
+      "loop": false,
+      "fade": 10,
+      "ratio": 1.04,
+      "level": 0.55
+    },
+    {
+      "at": "2:33",
+      "groups": "C",
+      "play": "demo/bell-broken",
+      "loop": false,
+      "fade": 10,
+      "ratio": 1.04,
+      "level": 0.55
+    },
+    {
+      "at": "2:36",
+      "groups": "B",
+      "play": "demo/bell-broken",
+      "loop": false,
+      "fade": 10,
+      "ratio": 1.04,
+      "level": 0.55
+    },
+    {
+      "at": "2:39",
+      "groups": "D",
+      "play": "demo/bell-broken",
+      "loop": false,
+      "fade": 10,
+      "ratio": 1.04,
+      "level": 0.55
+    },
+    {
+      "at": "2:45",
+      "spread": 1.006,
+      "glide": 30
+    },
+    {
+      "at": "2:45",
+      "groups": "all",
+      "ratio": 1.01,
+      "glide": 20,
+      "sound": "demo/wave"
+    },
+    {
+      "at": "2:50",
+      "groups": "all",
+      "level": 0.5,
+      "fade": 25,
+      "sound": "demo/water-drip"
+    },
+    {
+      "at": "3:05",
+      "groups": "CD",
+      "stop": "demo/singing-bowl",
+      "fade": 15
+    },
+    {
+      "at": "3:12",
+      "groups": "all",
+      "stop": "demo/Harsh-rain",
+      "fade": 18
+    },
+    {
+      "at": "3:22",
+      "groups": "all",
+      "play": "demo/swell",
+      "loop": false,
+      "level": 0.6,
+      "fadeOut": 0.1
+    },
+    {
+      "at": "3:25",
+      "groups": "all",
+      "stop": "demo/water-drip",
+      "fade": 8
+    },
+    {
+      "at": "3:30",
+      "groups": "all",
+      "stop": "demo/wave",
+      "fade": 15
+    },
+    {
+      "at": "3:30",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S03-rain",
+      "loop": false,
+      "ratio": 1.0,
+      "fade": 2,
+      "level": 0.5
+    },
+    {
+      "at": "3:35",
+      "groups": "A",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "level": 0.6
+    },
+    {
+      "at": "3:39",
+      "groups": "B",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "level": 0.6
+    },
+    {
+      "at": "3:40",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/Wind",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 10,
+      "level": 0.35
+    },
+    {
+      "at": "3:43",
+      "groups": "C",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "level": 0.7
+    },
+    {
+      "at": "3:47",
+      "groups": "D",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "level": 0.7
+    },
+    {
+      "at": "3:50",
+      "groups": "all",
+      "stop": "xiaxueyi00-eng/C10-S03-rain",
+      "fade": 3
+    },
+    {
+      "at": "3:55",
+      "groups": "AB",
+      "play": "xiaxueyi00-eng/C10-S02-clock-ticking",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 5,
+      "level": 0.5
+    },
+    {
+      "at": "4:15",
+      "spread": 1.02,
+      "glide": 15
+    },
+    {
+      "at": "4:25",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV",
+      "loop": true,
+      "ratio": 1.06,
+      "fade": 5,
+      "level": 0.75
+    },
+    {
+      "at": "4:35",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "ratio": 1.08,
+      "level": 0.8
+    },
+    {
+      "at": "4:40",
+      "spread": 1.12,
+      "glide": 5
+    },
+    {
+      "at": "4:45",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 1.0,
+      "level": 0.75
+    },
+    {
+      "at": "4:53",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 1.08,
+      "level": 0.8
+    },
+    {
+      "at": "5:00",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 1.15,
+      "level": 0.9
+    },
+    {
+      "at": "5:00",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S04-time-warp",
+      "loop": false,
+      "ratio": 0.7,
+      "level": 0.8
+    },
+    {
+      "at": "5:08",
+      "groups": "all",
+      "play": "xiaxueyi00-eng/C10-S01-Footsteps",
+      "loop": false,
+      "ratio": 1.1,
+      "level": 0.85
+    },
+    {
+      "at": "5:15",
+      "groups": "AB",
+      "stop": "xiaxueyi00-eng/C10-S02-clock-ticking",
+      "fade": 8
+    },
+    {
+      "at": "5:15",
+      "spread": 1.0,
+      "glide": 15
+    },
+    {
+      "at": "5:20",
+      "groups": "AB",
+      "play": "xiaxueyi00-eng/C10-S03-rain",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 5,
+      "level": 0.5
+    },
+    {
+      "at": "5:25",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/C10-S03-rain",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 5,
+      "level": 0.5
+    },
+    {
+      "at": "5:30",
+      "groups": "CD",
+      "play": "xiaxueyi00-eng/Wind",
+      "loop": true,
+      "ratio": 1.0,
+      "fade": 10,
+      "level": 0.2
+    },
+    {
+      "at": "6:05",
+      "groups": "CD",
+      "stop": "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV",
+      "fade": 10
+    },
+    {
+      "at": "6:20",
+      "groups": "all",
+      "stop": "all",
+      "fade": 10
+    },
+    {
+      "at": "6:35",
+      "groups": "A",
+      "play": "C10-S01-Brooding",
+      "level": 0.6,
+      "ratio": 1,
+      "fade": 30
+    },
+    {
+      "at": "7:20",
+      "groups": "A",
+      "level": 0.9,
+      "fade": 20
+    },
+    {
+      "at": "7:50",
+      "groups": "A",
+      "stop": "C10-S01-Brooding",
+      "fade": 15
+    },
+    {
+      "at": "8:30",
+      "groups": "A",
+      "play": "C10-S05-Rocks_FAV",
+      "level": 1,
+      "ratio": 0.3,
+      "fade": 15
+    },
+    {
+      "at": "8:45",
+      "groups": "A",
+      "stop": "C10-S05-Rocks_FAV",
+      "ratio": 0.8,
+      "fade": 30
+    },
+    {
+      "at": "6:30",
+      "groups": "all",
+      "play": "C10-S02-Gong",
+      "ratio": 1,
+      "loop": false,
+      "fade": 1,
+      "level": 0.8
+    },
+    {
+      "at": "6:31",
+      "groups": "all",
+      "stop": "C10-S02-Gong",
+      "fade": 20
+    },
+    {
+      "at": "8:00",
+      "groups": "A",
+      "play": "C10-S04-wave",
+      "fade": 15,
+      "ratio": 10
+    },
+    {
+      "at": "8:25",
+      "groups": "A",
+      "level": 0.3,
+      "fade": 20,
+      "ratio": 0.01,
+      "glide": 10
+    },
+    {
+      "at": "8:50",
+      "groups": "A",
+      "stop": "C10-S04-wave",
+      "fade": 30
+    },
+    {
+      "at": "8:54",
+      "groups": "A",
+      "play": "rain",
+      "fade": 15,
+      "ratio": 3
+    },
+    {
+      "at": "9:10",
+      "groups": "A",
+      "stop": "rain",
+      "fade": 20,
+      "ratio": 1,
+      "glide": 20
+    },
+    {
+      "at": "9:20",
+      "groups": "A",
+      "play": "clock-ticking",
+      "fade": 10,
+      "level": 0.6,
+      "ratio": 4
+    },
+    {
+      "at": "9:30",
+      "groups": "A",
+      "stop": "clock-ticking",
+      "fade": 20,
+      "ratio": 3,
+      "glide": 5
+    },
+    {
+      "at": "6:59",
+      "groups": "B",
+      "play": "C10-S02-Gong",
+      "ratio": 1,
+      "fade": 1
+    },
+    {
+      "at": "7:00",
+      "groups": "B",
+      "stop": "C10-S02-Gong",
+      "fade": 40
+    },
+    {
+      "at": "7:15",
+      "groups": "B",
+      "play": "C10-S03-Wind",
+      "ratio": 0.2,
+      "fade": 40,
+      "level": 0.6
+    },
+    {
+      "at": "8:00",
+      "groups": "B",
+      "stop": "C10-S03-Wind",
+      "fade": 50
+    },
+    {
+      "at": "8:50",
+      "groups": "B",
+      "play": "clock-ticking",
+      "level": 1,
+      "ratio": 30
+    },
+    {
+      "at": "8:55",
+      "groups": "B",
+      "stop": "clock-ticking",
+      "fade": 1
+    },
+    {
+      "at": "6:30",
+      "groups": "C",
+      "play": "C10-S03-Wind",
+      "level": 0.3,
+      "fade": 15
+    },
+    {
+      "at": "7:00",
+      "groups": "C",
+      "stop": "C10-S03-Wind",
+      "fade": 40
+    },
+    {
+      "at": "7:15",
+      "groups": "C",
+      "play": "C10-S03-bowl",
+      "level": 0.3,
+      "fade": 15,
+      "ratio": 2
+    },
+    {
+      "at": "7:30",
+      "groups": "C",
+      "level": 0.7,
+      "fade": 5,
+      "ratio": 0.2,
+      "glide": 30
+    },
+    {
+      "at": "7:40",
+      "groups": "C",
+      "stop": "C10-S03-bowl",
+      "fade": 20
+    },
+    {
+      "at": "7:50",
+      "groups": "C",
+      "play": "C10-S03-Wind",
+      "level": 0.7,
+      "fade": 30
+    },
+    {
+      "at": "8:20",
+      "groups": "C",
+      "stop": "C10-S03-Wind",
+      "fade": 15
+    },
+    {
+      "at": "8:30",
+      "groups": "C",
+      "play": "C10-S03-Wind",
+      "level": 1,
+      "ratio": 1,
+      "fade": 50
+    },
+    {
+      "at": "8:30",
+      "groups": "C",
+      "ratio": 3,
+      "glide": 50
+    },
+    {
+      "at": "9:15",
+      "groups": "C",
+      "ratio": 10,
+      "glide": 10
+    },
+    {
+      "at": "9:30",
+      "groups": "C",
+      "stop": "C10-S03-Wind",
+      "fade": 15
+    },
+    {
+      "at": "7:00",
+      "groups": "D",
+      "play": "C10-S04-Pole",
+      "level": 0.4,
+      "ratio": 3,
+      "fade": 10
+    },
+    {
+      "at": "7:00",
+      "groups": "D",
+      "ratio": 0.5,
+      "glide": 30
+    },
+    {
+      "at": "7:30",
+      "groups": "D",
+      "stop": "C10-S04-Pole",
+      "fade": 15
+    },
+    {
+      "at": "7:45",
+      "groups": "D",
+      "play": "C10-S03-bowl",
+      "level": 1,
+      "fade": 10,
+      "ratio": 1
+    },
+    {
+      "at": "7:55",
+      "groups": "D",
+      "stop": "C10-S03-bowl",
+      "fade": 20
+    },
+    {
+      "at": "8:25",
+      "groups": "D",
+      "play": "C10-S02-Gong",
+      "ratio": 1,
+      "loop": false,
+      "fade": 1
+    },
+    {
+      "at": "8:26",
+      "groups": "D",
+      "stop": "C10-S02-Gong",
+      "fade": 20
+    },
+    {
+      "at": "8:30",
+      "groups": "D",
+      "play": "C10-S04-Pole",
+      "level": 0.4,
+      "ratio": 0.2,
+      "fade": 10
+    },
+    {
+      "at": "8:40",
+      "groups": "D",
+      "ratio": 1,
+      "glide": 10
+    },
+    {
+      "at": "9:00",
+      "groups": "D",
+      "ratio": 5,
+      "glide": 10
+    },
+    {
+      "at": "8:59",
+      "groups": "D",
+      "play": "clock-ticking",
+      "level": 1,
+      "ratio": 20
+    },
+    {
+      "at": "9:03",
+      "groups": "D",
+      "stop": "clock-ticking",
+      "fade": 1
+    },
+    {
+      "at": "9:14",
+      "groups": "D",
+      "ratio": 0.2,
+      "glide": 5
+    },
+    {
+      "at": "9:15",
+      "groups": "D",
+      "stop": "C10-S04-Pole",
+      "fade": 5
+    },
+    {
+      "at": "9:10",
+      "groups": "D",
+      "play": "rain",
+      "fade": 10,
+      "ratio": 2
+    },
+    {
+      "at": "9:20",
+      "groups": "D",
+      "stop": "rain",
+      "fade": 20,
+      "ratio": 1,
+      "glide": 10
+    },
+    {
+      "at": "0: 10",
+      "groups": "B",
+      "play": "C08-S02-Suffocate",
+      "fade": 5,
+      "level": 0.7
+    },
+    {
+      "at": "6:45",
+      "groups": "B",
+      "level": 0.3,
+      "fade": 15,
+      "ratio": 0.1,
+      "glide": 20
+    },
+    {
+      "at": "7:15",
+      "groups": "B",
+      "level": 0.03,
+      "fade": 10
+    },
+    {
+      "at": "7:30",
+      "groups": "B",
+      "stop": "C08-S02-Suffocate",
+      "fade": 15
+    },
+    {
+      "at": "7:30",
+      "groups": "B",
+      "play": "C10-S05-Rocks_FAV",
+      "level": 0.8,
+      "ratio": 1,
+      "fade": 20
+    },
+    {
+      "at": "7:50",
+      "groups": "B",
+      "ratio": 5,
+      "glide": 30
+    },
+    {
+      "at": "7:51",
+      "groups": "B",
+      "stop": "C10-S05-Rocks_FAV",
+      "fade": 40
+    },
+    {
+      "at": "8:05",
+      "groups": "B",
+      "play": "C10-S04-wave",
+      "fade": 15,
+      "ratio": 5,
+      "level": 0.6
+    },
+    {
+      "at": "8:20",
+      "groups": "B",
+      "level": 0.8,
+      "fade": 9,
+      "ratio": 0.01,
+      "glide": 30
+    },
+    {
+      "at": "8:29",
+      "groups": "B",
+      "stop": "C10-S04-wave",
+      "fade": 25
+    },
+    {
+      "at": "8:15",
+      "groups": "B",
+      "play": "C10-S01-Brooding",
+      "level": 0.4,
+      "ratio": 0.5,
+      "fade": 30
+    },
+    {
+      "at": "8: 30",
+      "groups": "B",
+      "ratio": 5,
+      "glide": 30
+    },
+    {
+      "at": "9:00",
+      "groups": "B",
+      "level": 0.9,
+      "fade": 30
+    },
+    {
+      "at": "9:20",
+      "groups": "B",
+      "stop": "C10-S01-Brooding",
+      "fade": 30
+    },
+    {
+      "at": "9:30",
+      "groups": "B",
+      "play": "clock-ticking",
+      "fade": 0.5,
+      "level": 0.5,
+      "ratio": 3
+    },
+    {
+      "at": "9:40",
+      "groups": "B",
+      "ratio": 0.1,
+      "glide": 20
+    },
+    {
+      "at": "9:40",
+      "groups": "B",
+      "stop": "clock-ticking",
+      "fade": 20
+    }
   ],
-  "end": "3:00"
+  "end": "10:00"
 }
