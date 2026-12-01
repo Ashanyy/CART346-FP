@@ -499,12 +499,12 @@
       "at": "10:19",
       "groups": "A",
       "play": "clock-ticking",
-      "fade": 0.5,
+      "fade": 1,
       "level": 0.6,
       "ratio": 4
     },
     {
-      "at": "10:25",
+      "at": "10:20",
       "groups": "A",
       "stop": "clock-ticking",
       "fade": 1,
