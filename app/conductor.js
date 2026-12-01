@@ -24,7 +24,7 @@ if (params.get('room') !== room) {
 const T = topics(room);
 
 const performerURL = (() => {
-  const u = new URL('./', location.href);
+  const u = new URL('./index.html', location.href);
   u.searchParams.set('room', room);
   if (params.get('broker')) u.searchParams.set('broker', params.get('broker'));
   return u.toString();
