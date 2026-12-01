@@ -488,7 +488,7 @@
       "ratio": 3
     },
     {
-      "at": "10:10",
+      "at": "9:10",
       "groups": "A",
       "stop": "rain",
       "fade": 20,
@@ -496,18 +496,18 @@
       "glide": 20
     },
     {
-      "at": "10:19",
+      "at": "9:20",
       "groups": "A",
       "play": "clock-ticking",
-      "fade": 1,
+      "fade": 10,
       "level": 0.6,
       "ratio": 4
     },
     {
-      "at": "10:20",
+      "at": "9:30",
       "groups": "A",
       "stop": "clock-ticking",
-      "fade": 1,
+      "fade": 20,
       "ratio": 3,
       "glide": 5
     },
