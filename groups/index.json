@@ -67,6 +67,17 @@
       "example": false
     },
     {
+      "path": "Jan_Jana",
+      "title": "Machine of the City || DEMO",
+      "group": "Jan & Jana",
+      "theme": "Machine of the City",
+      "members": [
+        "Jan Kruplewicz",
+        "Jana Ammar"
+      ],
+      "example": false
+    },
+    {
       "path": "La-Bestia",
       "title": "La Bestia Desatada",
       "group": "La Bestia Group",

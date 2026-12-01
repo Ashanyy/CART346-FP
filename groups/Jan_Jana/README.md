@@ -1,8 +1,8 @@
 # Title of the piece
 
-**Group:** Group name
-**Theme:** Theme of the piece
-**Members:** First Last, First Last, First Last
+**Group:** Jan & Jana
+**Theme:** Machine of the city
+**Members:** Jan Kruplewics, Jana Ammar
 
 ## Program note
 
