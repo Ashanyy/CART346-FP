@@ -26,7 +26,15 @@
     "C10-S04-wave": "audio/ashanyy/C10-S04-wave.wav",
     "C10-S05-Rocks_FAV": "audio/ashanyy/C10-S05-Rocks_FAV.wav",
     "clock-ticking": "audio/ashanyy/clock-ticking.wav",
-    "rain": "audio/ashanyy/rain.wav"
+    "rain": "audio/ashanyy/rain.wav",
+    "demo/calm-pad": "audio/scherzeraran/calm-pad.wav",
+    "demo/singing-bowl": "audio/scherzeraran/bowl.wav",
+    "demo/bell": "audio/scherzeraran/bell.wav",
+    "demo/bell-broken": "audio/scherzeraran/bell-broken.wav",
+    "demo/wave": "audio/scherzeraran/wave.wav",
+    "demo/Harsh-rain": "audio/scherzeraran/Harsh-rain.wav",
+    "demo/water-drip": "audio/scherzeraran/drip.wav",
+    "demo/swell": "audio/scherzeraran/swell.wav"
   },
   "events": [
     {
