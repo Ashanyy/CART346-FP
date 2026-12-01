@@ -43,6 +43,18 @@
       "example": false
     },
     {
+      "path": "group_thegame",
+      "title": "Final Project: The Game That Doesn't Exist",
+      "group": "group_thegame",
+      "theme": "A game that doesn't exist",
+      "members": [
+        "Jason Lee",
+        "Jordan Lobasso",
+        "Haolei Ma"
+      ],
+      "example": false
+    },
+    {
       "path": "La-Bestia",
       "title": "La Bestia Desatada",
       "group": "La Bestia Group",
