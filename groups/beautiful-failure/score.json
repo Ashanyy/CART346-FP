@@ -8,7 +8,7 @@
     "Ashany Sithat"
   ],
   "credit": "All sounds recorded by the group.",
-  "groups": 5,
+  "groups": 4,
   "sounds": {
     "xiaxueyi00-eng/C10-S01-Footsteps": "audio/xiaxueyi00-eng/C10-S01-Footsteps.wav",
     "xiaxueyi00-eng/C10-S02-clock-ticking": "audio/xiaxueyi00-eng/C10-S02-clock-ticking.wav",
@@ -735,14 +735,14 @@
     },
     {
       "at": "0: 10",
-      "groups": "E",
+      "groups": "B",
       "play": "C08-S02-Suffocate",
       "fade": 5,
       "level": 0.7
     },
     {
       "at": "6:45",
-      "groups": "E",
+      "groups": "B",
       "level": 0.3,
       "fade": 15,
       "ratio": 0.1,
@@ -750,19 +750,19 @@
     },
     {
       "at": "7:15",
-      "groups": "E",
+      "groups": "B",
       "level": 0.03,
       "fade": 10
     },
     {
       "at": "7:30",
-      "groups": "E",
+      "groups": "B",
       "stop": "C08-S02-Suffocate",
       "fade": 15
     },
     {
       "at": "7:30",
-      "groups": "E",
+      "groups": "B",
       "play": "C10-S05-Rocks_FAV",
       "level": 0.8,
       "ratio": 1,
@@ -770,19 +770,19 @@
     },
     {
       "at": "7:50",
-      "groups": "E",
+      "groups": "B",
       "ratio": 5,
       "glide": 30
     },
     {
       "at": "7:51",
-      "groups": "E",
+      "groups": "B",
       "stop": "C10-S05-Rocks_FAV",
       "fade": 40
     },
     {
       "at": "8:05",
-      "groups": "E",
+      "groups": "B",
       "play": "C10-S04-wave",
       "fade": 15,
       "ratio": 5,
@@ -790,7 +790,7 @@
     },
     {
       "at": "8:20",
-      "groups": "E",
+      "groups": "B",
       "level": 0.8,
       "fade": 9,
       "ratio": 0.01,
@@ -798,13 +798,13 @@
     },
     {
       "at": "8:29",
-      "groups": "E",
+      "groups": "B",
       "stop": "C10-S04-wave",
       "fade": 25
     },
     {
       "at": "8:15",
-      "groups": "E",
+      "groups": "B",
       "play": "C10-S01-Brooding",
       "level": 0.4,
       "ratio": 0.5,
@@ -812,25 +812,25 @@
     },
     {
       "at": "8: 30",
-      "groups": "E",
+      "groups": "B",
       "ratio": 5,
       "glide": 30
     },
     {
       "at": "9:00",
-      "groups": "E",
+      "groups": "B",
       "level": 0.9,
       "fade": 30
     },
     {
       "at": "9:20",
-      "groups": "E",
+      "groups": "B",
       "stop": "C10-S01-Brooding",
       "fade": 30
     },
     {
       "at": "9:30",
-      "groups": "E",
+      "groups": "B",
       "play": "clock-ticking",
       "fade": 0.5,
       "level": 0.5,
@@ -838,13 +838,13 @@
     },
     {
       "at": "9:40",
-      "groups": "E",
+      "groups": "B",
       "ratio": 0.1,
       "glide": 20
     },
     {
       "at": "9:40",
-      "groups": "E",
+      "groups": "B",
       "stop": "clock-ticking",
       "fade": 20
     }
