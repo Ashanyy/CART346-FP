@@ -309,11 +309,6 @@
       "loop": false
     },
     {
-      "at": "2:49",
-      "spread": "1.20",
-      "glide": 2
-    },
-    {
       "at": "2:52",
       "groups": "ABCDE",
       "stop": "all",
@@ -353,11 +348,6 @@
       "loop": false
     },
     {
-      "at": "3:01",
-      "spread": "0.80",
-      "glide": 4
-    },
-    {
       "at": "3:05",
       "groups": "C",
       "play": "yo",
@@ -373,11 +363,6 @@
       "fade": 1,
       "level": 0.6,
       "loop": false
-    },
-    {
-      "at": "3:15",
-      "spread": "1.00",
-      "glide": 5
     },
     {
       "at": "3:15",
@@ -520,12 +505,6 @@
       "level": 0.15
     },
     {
-      "at": "4:41",
-      "groups": "ABCD",
-      "spread": "0.40",
-      "glide": 8
-    },
-    {
       "at": "4:42",
       "groups": "D",
       "stop": "singing-4",
@@ -614,12 +593,6 @@
       "play": "clicks",
       "loop": false,
       "level": 0.05
-    },
-    {
-      "at": "5:04",
-      "groups": "ABCD",
-      "spread": "1.00",
-      "glide": 8
     },
     {
       "at": "5:06",
