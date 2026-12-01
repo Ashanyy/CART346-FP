@@ -86,11 +86,12 @@ if command -v curl >/dev/null 2>&1; then
   printf '\r\033[K' >&2
 fi
 
+SIMULATOR_URL="http://localhost:${PORT}/app/index.html?room=${ROOM}"
+PHONES_URL="${URL}/app/index.html?room=${ROOM}"
 CONDUCTOR_URL="${URL}/app/conductor.html?room=${ROOM}"
-PERFORMER_URL="${URL}/app/index.html?room=${ROOM}"
 
 if command -v pbcopy >/dev/null 2>&1; then
-  printf '%s' "$PERFORMER_URL" | pbcopy
+  printf '%s' "$SIMULATOR_URL" | pbcopy
   COPIED=" (copied to clipboard)"
 else
   COPIED=""
@@ -98,9 +99,12 @@ fi
 
 echo ""
 echo "Tunnel:     ${PROVIDER} (port ${PORT})$([ "$READY" -eq 1 ] && echo " — ready" || echo " — still propagating, wait a few seconds")"
+echo "Simulator:  ${SIMULATOR_URL}${COPIED}"
+echo "            -> Paste into Phase Study Simulator (25 local clients, zero tunnel traffic)"
+echo "Phones:     ${PHONES_URL}"
+echo "            -> Open on real phones (only these use the tunnel)"
 echo "Conductor:  ${CONDUCTOR_URL}"
-echo "Performer:  ${PERFORMER_URL}${COPIED}"
-echo "            (use this same link for both phones and desktop simulator tabs)"
+echo "            -> Open if you want a QR code for the phones"
 if [ "$PROVIDER" = "localhost.run" ]; then
   echo ""
   echo "Note: cloudflared failed, so this fell back to localhost.run."
