@@ -29,6 +29,16 @@
         "Gabriel Vigliensoni"
       ],
       "example": true
+    },
+    {
+      "path": "la-bestia",
+      "title": "La Bestia Desatada",
+      "group": "La Bestia Group",
+      "theme": "Imaginary Species",
+      "members": [
+        "Alex Chardon", "Jake Hayduk", "Kai Maquivar"
+      ],
+      "example": false
     }
   ]
 }

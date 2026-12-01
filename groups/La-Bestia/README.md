@@ -1,8 +1,8 @@
 # Title of the piece
 
-**Group:** Group name
-**Theme:** Theme of the piece
-**Members:** First Last, First Last, First Last
+**Group:** La Bestia
+**Theme:** Imaginary Species
+**Members:** Alex Chardon, Jake Hayduk, Kai Maquivar
 
 ## Program note
 
