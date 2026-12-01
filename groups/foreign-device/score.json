@@ -1,20 +1,130 @@
 {
-  "title": "Title of the piece",
-  "group": "Group name",
-  "theme": "Theme of the piece",
-  "members": ["First Last", "First Last", "First Last"],
-  "credit": "All sounds recorded by the group.",
-  "groups": 3,
+  "title": "Coffee Machine Life",
+  "group": "Foreign Device",
+  "theme": "A device that doesn't exist",
+  "members": ["Mark", "Ima", "Namiko"],
+  "credit": "Mark, Ima and Namiko.",
+  "groups": 4,
   "sounds": {
-    "drone": "audio/drone.mp3",
-    "rain": "audio/rain.mp3"
+    "switch": "audio/ImaAudio/Coffee-Switch.wav",
+    "compartment": "audio/S02_Spring.wav",
+    "hum": "audio/ImaAudio/LowMachine-Hum.wav",
+    "chime": "audio/ImaAudio/Grandfather-Clock.wav",
+    "beans": "audio/ImaAudio/Coffee-BeanPour.wav",
+    "grinder": "audio/ImaAudio/CoffeeBean-Grinder.wav",
+    "clock": "audio/ImaAudio/Tick-Toc.wav",
+    "Increase": "audio/S10_Increase.wav",
+    "Mechanic": "audio/S06_MovingPart.wav",
+    "Horn": "audio/S07_Horn.wav",
+    "Grinder2": "audio/S05_Grinder.wav",
+    "Beep": "audio/S08_Beep2.wav",
+    "Increase2": "audio/S11_SlowIncrease.wav",
+    "Kettle": "audio/S12_Kettle.wav",
+    "Froth": "audio/S13_Frothing.wav"
   },
   "events": [
-    { "at": "0:00", "groups": "AB", "play": "drone", "ratio": 1.002, "fade": 10 },
-    { "at": "0:30", "spread": 1.004, "glide": 30 },
-    { "at": "1:00", "groups": "C", "play": "rain", "ratio": 1.01, "fade": 20, "level": 0.7 },
-    { "at": "2:00", "ratio": 1.0, "glide": 30 },
-    { "at": "2:40", "stop": "all", "fade": 20 }
+    { "at": "0:00", "groups": "A", "play": "switch", "loop": false, "level": 0.75 },
+    { "at": "0:04", "groups": "A", "play": "compartment", "loop": false, "level": 0.65 },
+    { "at": "0:10", "groups": "A", "play": "switch", "loop": false, "level": 0.65 },
+    { "at": "0:15", "groups": "A", "play": "compartment", "loop": false, "level": 0.55 },
+    { "at": "0:19", "groups": "A", "play": "compartment", "loop": false, "level": 0.55 },
+    { "at": "0:24", "groups": "A", "play": "compartment", "loop": false, "level": 0.45 },
+
+    { "at": "0:04", "groups": "B", "play": "hum", "fade": 15, "level": 0.25, "ratio": 1.0 },
+
+    { "at": "0:25", "groups": "C", "play": "chime", "loop": false, "level": 0.20 },
+    { "at": "0:52", "groups": "C", "play": "clock", "loop": true, "level": 0.07 },
+
+    { "at": "1:00", "groups": "D", "play": "beans", "loop": false, "level": 0.70, "ratio": 1.0 },
+    { "at": "1:10", "groups": "D", "play": "grinder", "loop": false, "level": 0.60, "ratio": 1.0 },
+    { "at": "1:30", "groups": "D", "play": "grinder", "loop": false, "level": 0.55, "ratio": 1.005 },
+
+    { "at": "1:48", "groups": "C", "play": "chime", "loop": false, "level": 0.18 },
+
+    { "at": "1:55", "groups": "D", "play": "beans", "loop": false, "level": 0.65, "ratio": 1.005 },
+    { "at": "2:05", "groups": "D", "play": "grinder", "loop": false, "level": 0.65, "ratio": 1.005 },
+
+    { "at": "1:35", "groups": "B", "ratio": 1.005, "glide": 20, "sound": "hum" },
+    { "at": "1:40", "spread": 1.004, "glide": 30 },
+
+    { "at": "2:25", "groups": "C", "play": "chime", "loop": false, "level": 0.18 },
+
+    { "at": "2:35", "groups": "D", "play": "beans", "loop": false, "level": 0.60, "ratio": 1.005 },
+    { "at": "2:45", "groups": "D", "play": "grinder", "loop": false, "level": 0.55, "ratio": 1.005 },
+
+    { "at": "2:50", "groups": "B", "stop": "hum", "fade": 10 },
+    { "at": "2:45", "groups": "C", "stop": "clock", "fade": 10 },
+
+    { "at": "3:00", "groups": "D", "play": "Increase", "loop": true, "level": 0.60, "ratio": 1.005 },
+    { "at": "3:03", "groups": "A", "play": "grinder", "loop": true, "level": 0.60, "ratio": 1.005 },
+    { "at": "3:04", "groups": "B", "play": "grinder", "loop": true, "level": 0.65, "ratio": 1.005 },
+    { "at": "3:05", "groups": "C", "play": "grinder", "loop": true, "level": 0.70, "ratio": 1.005 },
+
+    { "at": "3:11", "groups": "B", "stop": "grinder", "fade": 1 },
+    { "at": "3:11", "groups": "C", "stop": "grinder", "fade": 1 },
+    { "at": "3:11", "groups": "A", "stop": "grinder", "fade": 1 },
+    { "at": "3:16", "groups": "D", "stop": "Increase" },
+
+    { "at": "3:12", "groups": "A", "play": "Horn", "loop": false, "level": 0.60, "ratio": 1.005 },
+
+    { "at": "3:16", "groups": "D", "play": "hum", "level": 0.60, "ratio": 1.005 },
+
+    { "at": "3:13", "groups": "A", "play": "Mechanic", "loop": true, "level": 0.60, "ratio": 1.005 },
+    { "at": "3:14", "groups": "B", "play": "Mechanic", "loop": true, "level": 0.60, "ratio": 1.005 },
+    { "at": "3:15", "groups": "C", "play": "Mechanic", "loop": true, "level": 0.60, "ratio": 1.005 },
+
+    { "at": "3:14", "groups": "D", "play": "clock", "loop": true, "level": 0.60, "ratio": 1.05 },
+
+    { "at": "3:30", "groups": "A", "play": "beans", "loop": true, "level": 0.60, "ratio": 1.005 },
+    { "at": "3:32", "groups": "B", "play": "beans", "loop": true, "level": 0.60, "ratio": 1.005 },
+    { "at": "3:34", "groups": "C", "play": "beans", "loop": true, "level": 0.60, "ratio": 1.005 },
+
+    { "at": "3:35", "groups": "B", "play": "Grinder2", "loop": false, "level": 0.70, "ratio": 1.005 },
+    { "at": "3:45", "groups": "B", "play": "Grinder2", "loop": false, "level": 0.70, "ratio": 1.005 },
+    { "at": "3:55", "groups": "B", "play": "Grinder2", "loop": false, "level": 0.70, "ratio": 1.005 },
+    { "at": "4:05", "groups": "B", "play": "Grinder2", "loop": false, "level": 0.70, "ratio": 1.005 },
+    { "at": "4:15", "groups": "B", "play": "Grinder2", "loop": false, "level": 0.70, "ratio": 1.005 },
+
+    { "at": "3:40", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "3:43", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "3:50", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "3:53", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "4:00", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "4:03", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "4:15", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "4:18", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "4:30", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "4:33", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "4:50", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "4:53", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "5:45", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "5:48", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "5:48", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "5:51", "groups": "C", "stop": "chime", "fade": 1 },
+    { "at": "5:52", "groups": "C", "play": "chime", "loop": false, "level": 0.80, "fade": 1 },
+    { "at": "5:55", "groups": "C", "stop": "chime", "fade": 1 },
+
+    { "at": "4:10", "groups": "B", "play": "Beep", "loop": false, "level": 0.60, "fade": 1 },
+    { "at": "4:15", "groups": "B", "play": "Beep", "loop": false, "level": 0.60, "fade": 1 },
+    { "at": "4:20", "groups": "B", "play": "Beep", "loop": false, "level": 0.60, "fade": 1 },
+    { "at": "4:30", "groups": "B", "play": "Beep", "loop": false, "level": 0.60, "fade": 1 },
+    { "at": "4:40", "groups": "B", "play": "Beep", "loop": false, "level": 0.60, "fade": 1 },
+    { "at": "4:50", "groups": "B", "play": "Beep", "loop": false, "level": 0.60, "fade": 1 },
+    { "at": "5:00", "groups": "B", "play": "Beep", "loop": false, "level": 0.60, "fade": 1 },
+    { "at": "5:10", "groups": "B", "play": "Beep", "loop": true, "level": 0.60, "fade": 1 },
+
+    { "at": "4:40", "groups": "B", "play": "Froth", "loop": true, "level": 0.80, "fade": 1 },
+    { "at": "4:42", "groups": "C", "play": "Froth", "loop": true, "level": 0.80, "fade": 1 },
+    { "at": "4:44", "groups": "D", "play": "Froth", "loop": true, "level": 0.80, "fade": 1 },
+
+    { "at": "5:10", "groups": "A", "play": "Horn", "loop": true, "level": 0.80, "ratio": 1.005 },
+
+    { "at": "5:30", "groups": "D", "play": "Kettle", "loop": false, "level": 1.1, "fade": 5 },
+    { "at": "5:35", "groups": "A", "play": "Increase2", "loop": true, "level": 1.3, "ratio": 1.005 },
+
+    { "at": "5:55", "groups": "all", "stop": "all", "fade": 5 }
   ],
-  "end": "3:00"
+  "end": "6:00"
 }
+
+
