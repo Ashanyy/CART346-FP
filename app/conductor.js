@@ -54,6 +54,11 @@ let hasPublishedState = false; // true once this tab has published T.state
 let userActed = false;         // true once the user explicitly acted on this tab
 let bootTimer = null;
 let assignTimer = null;
+let listeningSince = null;     // when this tab first started hearing the phones' heartbeats
+let dealTimer = null;
+let unpublishedKeeps = false;  // groups kept from the phones' own reports, not published yet
+let hasPublishedAssign = false; // true once this tab has published T.assign
+const DEAL_WAIT = 4000;        // ms
 let netOnline = false;
 let netStatusTxt = 'CONNECTING…';
 
@@ -129,6 +134,7 @@ client.on('connect', () => {
   netOnline = true;
   setNet('ONLINE', true);
   client.subscribe([T.state, T.assign, T.conductor, T.ping, T.presence], () => {
+    if (listeningSince === null) listeningSince = localNow();
     if (isActive()) {
       client.publish(T.conductor, JSON.stringify({ cid: myCid, alive: true, takeover: userActed }));
     } else {
@@ -221,6 +227,7 @@ client.on('message', (topic, buf) => {
     const incomingRev = typeof m.rev === 'number' ? m.rev : 0;
     if (isActive() && userActed && incomingRev < (A.rev || 0)) return;
     sawRetainedAssign = true;
+    unpublishedKeeps = false;
     A = {
       v: 2,
       rev: Math.max(A.rev || 0, incomingRev),
@@ -259,6 +266,8 @@ function publishAssign() {
   A.v = 2;
   A.rev = Math.max((A.rev || 0) + 1, Date.now());
   A.cid = myCid;
+  hasPublishedAssign = true;
+  unpublishedKeeps = false;
   client.publish(T.assign, JSON.stringify(A), { retain: true, qos: 1 });
   renderRoster();
 }
@@ -456,12 +465,41 @@ function rebalance(publish) {
   if (publish) publishAssign();
 }
 
+// A phone's own report of its [group, phone number], if it fits this score
+// and no other phone holds that slot
+function keepReportedAssign(id, p) {
+  const a = p && p.assign;
+  if (!Array.isArray(a) || a.length !== 2) return false;
+  const gi = comp.groups.indexOf(a[0]), rank = a[1];
+  if (gi < 0 || !Number.isInteger(rank) || rank < 1) return false;
+  if (Object.values(A.assign).some(x => x && x[0] === a[0] && x[1] === rank)) return false;
+  A.assign[id] = [a[0], rank];
+  A.nextSlot = Math.max(A.nextSlot, (rank - 1) * comp.groups.length + gi + 1);
+  return true;
+}
+
 // New phones (and returning phones that lost their slot) get the next slot;
 // only publishes lightweight T.assign — NEVER touches T.state!
 function ensureAssigned() {
   if (!booted || !isActive()) return;
-  let changed = false;
+  let changed = unpublishedKeeps;
   const ids = [...roster.entries()].sort((a, b) => a[1].first - b[1].first).map(e => e[0]);
+  // First keep the group each phone says it already has (its heartbeat
+  // carries it), so a conductor that lost the assignments (reload, broker
+  // dropped the retained message) never reshuffles phones mid-piece.
+  for (const id of ids) {
+    if (!A.assign[id] && keepReportedAssign(id, roster.get(id))) changed = unpublishedKeeps = true;
+  }
+  // Without the retained assignments, first hear every phone (they report every
+  // 3 s). Nothing is published until then: a partial list would look, to the
+  // phones not in it yet, as if they had lost their place.
+  if (!sawRetainedAssign && !hasPublishedAssign) {
+    const waitMs = listeningSince === null ? DEAL_WAIT : listeningSince + DEAL_WAIT - localNow();
+    if (waitMs > 0) {
+      if (!dealTimer) dealTimer = setTimeout(() => { dealTimer = null; ensureAssigned(); }, waitMs + 20);
+      return;
+    }
+  }
   for (const id of ids) {
     if (A.assign[id]) continue;
     A.assign[id] = slotToAssign(A.nextSlot++, comp.groups);

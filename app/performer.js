@@ -131,9 +131,13 @@ function compiledFor(S) {
   return compiled.comp;
 }
 
+// A phone that is already playing keeps its place even if a list of assignments
+// arrives without it (the conductor reloaded, the broker lost the list): only
+// the conductor's Stop, or a new place, may interrupt it.
 function myAssign(S) {
-  if (assignMap) return assignMap[myId] || null;
-  return (S && S.assign && S.assign[myId]) || null;
+  const a = assignMap ? assignMap[myId] : (S && S.assign && S.assign[myId]);
+  if (a) return a;
+  return run && S && S.playing && S.epoch === run.epoch ? [run.group, run.rank] : null;
 }
 function assignEqual(a, b) {
   if (a === b) return true;
@@ -285,8 +289,9 @@ function connect() {
       const nextA = myAssign(state);
       // If another phone joined and our own [group, rank] is unchanged, do NOT
       // touch scheduling or Web Audio at all.
+      // Not in the list: report now, so the conductor puts us (back) in it
+      if (!assignMap[myId]) sendPresence();
       if (assignEqual(prevA, nextA)) return;
-      if (state && state.playing && !nextA) sendPresence();
       return applyState();
     }
     if (topic === T.state) {
