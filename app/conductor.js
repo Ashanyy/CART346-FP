@@ -31,15 +31,35 @@ const performerURL = (() => {
 })();
 
 // ── State of the piece (published retained, so late joiners get it) ──────────
+// Piece & transport state (T.state) is kept strictly separate from per-phone
+// group assignments (T.assign), so a mobile device joining mid-piece NEVER
+// republishes T.state or touches already-playing phones.
+const myCid = 'cond-' + randomId(8);
 let S = {
-  v: 2, epoch: null, playing: false, stopAt: 0, T0: 0,
+  v: 2, rev: 0, cid: null, epoch: null, playing: false, stopAt: 0, T0: 0,
   standby: false, // every phone shows a black screen (stays awake and connected)
-  scoreIdx: 0, score: SCORES[0], overrides: [], assign: {}, nextSlot: 0,
+  scoreIdx: 0, score: SCORES[0], overrides: [],
   source: null, // folder of a piece loaded from a link (its sounds are there); null for scores.js
   link: null,   // the link it was loaded from
   muted: [], // groups silenced from the timeline (click a group's letter)
 };
-let adoptedRetained = false; // after a reload, pick up where the room was
+let A = { v: 2, rev: 0, cid: null, assign: {}, nextSlot: 0 };
+
+let activeCid = null;          // cid of whichever conductor currently owns this room
+let lastOtherCondAt = 0;       // last live heartbeat/takeover heard from another conductor
+let booted = false;            // true after initial subscribe + retained/probe grace window
+let sawRetainedState = false;  // true once a retained/remote T.state has been adopted
+let sawRetainedAssign = false; // true once a retained/remote T.assign has been adopted
+let hasPublishedState = false; // true once this tab has published T.state
+let userActed = false;         // true once the user explicitly acted on this tab
+let bootTimer = null;
+let assignTimer = null;
+let netOnline = false;
+let netStatusTxt = 'CONNECTING…';
+
+const isActive = () => activeCid === myCid;
+const otherConductorAlive = () => !!(activeCid && activeCid !== myCid && (localNow() - lastOtherCondAt < 5000));
+
 let durations = {};          // sound URL → seconds (one-shots on the timeline)
 const missing = new Set();   // sound URLs whose file couldn't be loaded
 let comp = compileScore(S.score);
@@ -47,7 +67,7 @@ let comp = compileScore(S.score);
 // Where the score's sounds are: the built-in folder, or the linked piece's own
 const scoreURL = n => soundURL(n, S.score, S.source);
 
-const roster = new Map();    // id → { assign, rtt, jitter, lat, ready, first, last, gone }
+const roster = new Map();    // id → { assign, rtt, jitter, lat, ready, playing, epoch, first, last, gone }
 
 // A phone that stops reporting (screen locked, app switched, tab closed) is
 // kept in the roster as "asleep" so you can see which one to go and wake;
@@ -56,21 +76,78 @@ const ASLEEP_MS = 8000, FORGET_MS = 30 * 60 * 1000;
 const awake = p => !p.gone && localNow() - p.last < ASLEEP_MS;
 const awakeIds = () => [...roster.entries()].filter(([, p]) => awake(p))
   .sort((a, b) => a[1].first - b[1].first).map(e => e[0]);
+const hasUnassignedPhones = () => [...roster.entries()].some(([id, p]) => awake(p) && !A.assign[id]);
+const roomHasLivePhones = () => [...roster.values()].some(p => p.playing || p.assign || p.epoch);
+
+function cancelAssignTimer() {
+  if (assignTimer) { clearTimeout(assignTimer); assignTimer = null; }
+}
+
+function stepDown(otherCid, aliveAt = localNow()) {
+  activeCid = otherCid;
+  lastOtherCondAt = aliveAt;
+  cancelAssignTimer();
+  updateNetLabel();
+}
+
+function claimLeadership(takeover = false) {
+  const wasActive = isActive();
+  activeCid = myCid;
+  booted = true;
+  if (bootTimer) { clearTimeout(bootTimer); bootTimer = null; }
+  if (client && client.connected && (!wasActive || takeover)) {
+    client.publish(T.conductor, JSON.stringify({ cid: myCid, alive: true, takeover }));
+  }
+  updateNetLabel();
+}
+
+function finishBoot() {
+  if (bootTimer) { clearTimeout(bootTimer); bootTimer = null; }
+  booted = true;
+  if (otherConductorAlive()) {
+    updateNetLabel();
+    return;
+  }
+  // No other live conductor replied: claim leadership WITHOUT republishing T.state
+  // so reloading mid-performance never interrupts active playback.
+  claimLeadership(false);
+  if (!startGroup && !sawRetainedState && !S.score && !S.source && !roomHasLivePhones() && PIECES.length) {
+    loadGroup(PIECES[0].path, { publish: false });
+  }
+  if (sawRetainedState) {
+    if (hasUnassignedPhones()) ensureAssigned();
+  } else if (!roomHasLivePhones() && S.score && roster.size > 0) {
+    publishState();
+    ensureAssigned();
+  }
+}
 
 // ── Broker ────────────────────────────────────────────────────────────────────
-const client = connectBroker('cond-' + randomId());
+const client = connectBroker(myCid);
 
 client.on('connect', () => {
+  netOnline = true;
   setNet('ONLINE', true);
-  client.subscribe([T.state, T.ping, T.presence]);
+  client.subscribe([T.state, T.assign, T.conductor, T.ping, T.presence], () => {
+    if (isActive()) {
+      client.publish(T.conductor, JSON.stringify({ cid: myCid, alive: true, takeover: userActed }));
+    } else {
+      client.publish(T.conductor, JSON.stringify({ cid: myCid, probe: true }));
+    }
+    if (!booted && !bootTimer) {
+      bootTimer = setTimeout(finishBoot, 1000);
+    }
+  });
 });
-client.on('reconnect', () => setNet('RECONNECTING…', false));
-client.on('offline',   () => setNet('OFFLINE', false));
-client.on('error', err => setNet('ERROR: ' + err.message, false));
+client.on('reconnect', () => { netOnline = false; setNet('RECONNECTING…', false); });
+client.on('offline',   () => { netOnline = false; setNet('OFFLINE', false); });
+client.on('error', err => { netOnline = false; setNet('ERROR: ' + err.message, false); });
 
 client.on('message', (topic, buf) => {
-  // Clock requests: answer as fast as possible, before anything else
+  // Clock requests: only the active conductor answers, so two conductor tabs
+  // never feed conflicting clocks into performers' NTP sync.
   if (topic === T.ping) {
+    if (!isActive()) return;
     const m = safeParse(buf);
     if (m && m.id) client.publish(T.pong(m.id), JSON.stringify({ t0: m.t0, tc: localNow() }));
     return;
@@ -78,28 +155,112 @@ client.on('message', (topic, buf) => {
   const m = safeParse(buf);
   if (!m) return;
 
+  if (topic === T.conductor) {
+    if (!m.cid || m.cid === myCid) return;
+    if (m.probe) {
+      if (isActive()) client.publish(T.conductor, JSON.stringify({ cid: myCid, alive: true }));
+      return;
+    }
+    if (m.alive) {
+      if (m.takeover || !isActive() || m.cid > myCid) {
+        stepDown(m.cid);
+      } else {
+        client.publish(T.conductor, JSON.stringify({ cid: myCid, alive: true }));
+      }
+    }
+    return;
+  }
+
   if (topic === T.presence) {
     const prev = roster.get(m.id);
     if (m.gone) { if (prev) prev.gone = true; return; } // broker's last will: connection lost
     roster.set(m.id, { ...m, gone: false, first: prev ? prev.first : localNow(), last: localNow() });
-    if (!prev) ensureAssigned();
+    if (!booted || !isActive()) return;
+    // Never overwrite an active room whose retained T.state hasn't arrived yet
+    if (!sawRetainedState && !hasPublishedState && (m.playing || m.assign || m.epoch)) return;
+    // In a brand-new empty room with a locally-loaded default piece, publish
+    // initial T.state once when the first phone joins so it can preload audio.
+    if (!sawRetainedState && !hasPublishedState && S.score) publishState();
+    if (!prev || !A.assign[m.id]) ensureAssigned();
     return;
   }
-  if (topic === T.state && !adoptedRetained) {
-    adoptedRetained = true;
-    if (m.v === 2 && m.epoch) {
-      S = { ...S, ...m };
-      comp = compileScore(S.score);
-      loadDurations(comp.sounds.map(scoreURL));
-      refreshUI();
+
+  if (topic === T.state) {
+    if (m.v !== 2) return;
+    if (m.cid === myCid) return;
+    const incomingRev = typeof m.rev === 'number' ? m.rev : 0;
+    const shouldAdopt = !userActed || !isActive() || incomingRev > (S.rev || 0);
+    if (!shouldAdopt) return;
+    sawRetainedState = true;
+    const { assign: legacyAssign, nextSlot: legacyNextSlot, ...stateFields } = m;
+    S = { ...S, ...stateFields, rev: Math.max(S.rev || 0, incomingRev) };
+    if (!sawRetainedAssign && legacyAssign && typeof legacyAssign === 'object') {
+      A.assign = { ...legacyAssign };
+      if (typeof legacyNextSlot === 'number') A.nextSlot = legacyNextSlot;
     }
+    comp = compileScore(S.score);
+    loadDurations(comp.sounds.map(scoreURL));
+    if (booted && m.cid && m.cid !== myCid) {
+      // If we haven't heard a live heartbeat from m.cid, probe to see if it's
+      // actually alive vs a delayed retained message from a reloaded tab.
+      const heardLive = activeCid === m.cid && (localNow() - lastOtherCondAt < 5000);
+      stepDown(m.cid, heardLive ? lastOtherCondAt : localNow() - 2500);
+      if (!heardLive && client && client.connected) {
+        client.publish(T.conductor, JSON.stringify({ cid: myCid, probe: true }));
+      }
+    } else {
+      cancelAssignTimer();
+    }
+    refreshUI();
+    return;
+  }
+
+  if (topic === T.assign) {
+    if (m.v !== 2) return;
+    if (m.cid === myCid) return;
+    const incomingRev = typeof m.rev === 'number' ? m.rev : 0;
+    if (isActive() && userActed && incomingRev < (A.rev || 0)) return;
+    sawRetainedAssign = true;
+    A = {
+      v: 2,
+      rev: Math.max(A.rev || 0, incomingRev),
+      cid: m.cid || null,
+      assign: (m.assign && typeof m.assign === 'object') ? { ...m.assign } : {},
+      nextSlot: typeof m.nextSlot === 'number' ? m.nextSlot : Object.keys(m.assign || {}).length,
+    };
+    cancelAssignTimer();
+    renderRoster();
   }
 });
 
+// Active conductor heartbeat & automatic seamless takeover if previous tab died
+setInterval(() => {
+  if (!client || !client.connected || !booted) return;
+  if (isActive()) {
+    client.publish(T.conductor, JSON.stringify({ cid: myCid, alive: true }));
+  } else if (activeCid && activeCid !== myCid && localNow() - lastOtherCondAt >= 4000) {
+    claimLeadership(false);
+    if (hasUnassignedPhones()) ensureAssigned();
+  }
+  updateNetLabel();
+}, 1500);
+
 function publishState() {
-  adoptedRetained = true; // our own actions win from now on
+  S.v = 2;
+  S.rev = Math.max((S.rev || 0) + 1, Date.now());
+  S.cid = myCid;
+  hasPublishedState = true;
   client.publish(T.state, JSON.stringify(S), { retain: true, qos: 1 });
   refreshUI();
+}
+
+function publishAssign() {
+  cancelAssignTimer();
+  A.v = 2;
+  A.rev = Math.max((A.rev || 0) + 1, Date.now());
+  A.cid = myCid;
+  client.publish(T.assign, JSON.stringify(A), { retain: true, qos: 1 });
+  renderRoster();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -113,6 +274,8 @@ function publishState() {
 let calib = null; // { t0, gap, order: [id…] }
 
 function calibrate() {
+  userActed = true;
+  claimLeadership(true);
   const order = rosterRows().filter(r => awake(r.p)).map(r => r.id);
   if (!order.length) return;
   calib = { t0: localNow() + LEAD_START, gap: CALIB_GAP, order };
@@ -123,6 +286,8 @@ function calibrate() {
 // Black out every phone between pieces. Carried in the retained state, so
 // phones that join or reload while it's on go straight to black.
 function toggleStandby() {
+  userActed = true;
+  claimLeadership(true);
   S.standby = !S.standby;
   publishState();
 }
@@ -159,17 +324,22 @@ function selectScore(i) {
 // Listed in ../groups/index.json (see pieces.js), examples first.
 let PIECES = [];
 
-async function loadGroup(slug) {
+async function loadGroup(slug, { publish = true } = {}) {
   const status = document.getElementById('linkStatus');
   status.textContent = 'Loading…';
   status.classList.remove('bad');
   try {
     const rel = groupLink(slug);
     const { score } = await loadPiece(rel);
+    if (!publish && (sawRetainedState || userActed || otherConductorAlive() || roomHasLivePhones())) return;
     // Keep S.source relative so local simulator tabs fetch from localhost
     // while phones on a tunnel or GitHub Pages fetch from their own origin.
-    setScore(score, -1, rel, rel);
+    setScore(score, -1, rel, rel, publish);
     status.textContent = `Loaded “${comp.title}” from groups/${slug}/`;
+    if (!publish && booted && isActive() && !sawRetainedState && !hasPublishedState && !roomHasLivePhones() && roster.size > 0) {
+      publishState();
+      ensureAssigned();
+    }
   } catch (e) {
     status.textContent = `groups/${slug}: ${e.message}`;
     status.classList.add('bad');
@@ -179,7 +349,8 @@ async function loadGroup(slug) {
 
 // Make `score` the piece: one of scores.js (idx), or one loaded from `link`,
 // whose sounds are in the folder `source`
-function setScore(score, idx, source, link) {
+function setScore(score, idx, source, link, publish = true) {
+  if (publish) { userActed = true; claimLeadership(true); }
   S.scoreIdx = idx;
   S.score = score;
   S.source = source;
@@ -188,9 +359,14 @@ function setScore(score, idx, source, link) {
   document.getElementById('fromCtrl').value = '0:00'; // a new piece starts from the top
   comp = compileScore(S.score);
   loadDurations(comp.sounds.map(scoreURL));
-  if (S.playing) { S.playing = false; S.stopAt = localNow() + LEAD_CHANGE; }
-  rebalance(false); // re-deal every phone into this score's groups
-  publishState();
+  if (publish) {
+    if (S.playing) { S.playing = false; S.stopAt = localNow() + LEAD_CHANGE; }
+    rebalance(false); // re-deal every phone into this score's groups
+    publishState();
+    publishAssign();
+  } else {
+    refreshUI();
+  }
 }
 
 // Load a piece from a link (a student's GitHub repo, usually): its score.json
@@ -214,6 +390,8 @@ async function loadLink() {
 }
 
 function togglePlay() {
+  userActed = true;
+  claimLeadership(true);
   if (!S.playing) return startScore();
   S.playing = false;
   S.stopAt = localNow() + LEAD_CHANGE;
@@ -221,12 +399,15 @@ function togglePlay() {
 }
 
 function startScore() {
+  userActed = true;
+  claimLeadership(true);
   const from = parseTime(document.getElementById('fromCtrl').value || '0') || 0;
   S.epoch = randomId();
   S.playing = true;
   S.overrides = [];
   S.T0 = localNow() + LEAD_START - from * 1000;
   publishState();
+  if (hasUnassignedPhones()) ensureAssigned();
 }
 
 // Live drift override on top of the score (d = ratio − 1, null = follow score)
@@ -247,6 +428,8 @@ function updateRatio() {
 
 function addOverride(d) {
   if (!S.playing) return;
+  userActed = true;
+  claimLeadership(true);
   const t = Math.max(0, scoreNow() + LEAD_CHANGE / 1000);
   const list = S.overrides.filter(o => o.t < t);
   const last = list[list.length - 1];
@@ -265,24 +448,26 @@ const overriding = () => {
 
 // Deal every phone present into groups, in join order: A, B, C, D, A, B, …
 function rebalance(publish) {
+  if (publish) { userActed = true; claimLeadership(true); }
   const ids = awakeIds();
-  S.assign = {};
-  ids.forEach((id, i) => { S.assign[id] = slotToAssign(i, comp.groups); });
-  S.nextSlot = ids.length;
-  if (publish) publishState();
+  A.assign = {};
+  ids.forEach((id, i) => { A.assign[id] = slotToAssign(i, comp.groups); });
+  A.nextSlot = ids.length;
+  if (publish) publishAssign();
 }
 
-// New phones get the next slot; phones that reload keep theirs
-let assignTimer = null;
+// New phones (and returning phones that lost their slot) get the next slot;
+// only publishes lightweight T.assign — NEVER touches T.state!
 function ensureAssigned() {
+  if (!booted || !isActive()) return;
   let changed = false;
   const ids = [...roster.entries()].sort((a, b) => a[1].first - b[1].first).map(e => e[0]);
   for (const id of ids) {
-    if (S.assign[id]) continue;
-    S.assign[id] = slotToAssign(S.nextSlot++, comp.groups);
+    if (A.assign[id]) continue;
+    A.assign[id] = slotToAssign(A.nextSlot++, comp.groups);
     changed = true;
   }
-  if (changed && !assignTimer) assignTimer = setTimeout(() => { assignTimer = null; publishState(); }, 300);
+  if (changed && !assignTimer) assignTimer = setTimeout(() => { assignTimer = null; if (isActive()) publishAssign(); }, 300);
 }
 
 // ── Durations (one-shots on the timeline; also finds missing sound files) ────
@@ -304,9 +489,17 @@ async function loadDurations(urls) {
 // UI
 // ═══════════════════════════════════════════════════════════════════════════════
 function setNet(txt, ok) {
+  netStatusTxt = txt;
   const el = document.getElementById('netTxt');
-  el.textContent = txt;
-  el.classList.toggle('ok', ok);
+  el.textContent = ok && otherConductorAlive() ? 'ONLINE · STANDBY' : txt;
+  el.title = ok && otherConductorAlive()
+    ? 'Another conductor tab is active in this room; this tab is mirroring passively. Click any control to take over.'
+    : '';
+  el.classList.toggle('ok', ok && !otherConductorAlive());
+}
+
+function updateNetLabel() {
+  setNet(netStatusTxt, netOnline);
 }
 
 function refreshUI() {
@@ -366,7 +559,7 @@ function renderStatus() {
 // Roster rows in display order: by group, then phone
 function rosterRows() {
   const label = id => {
-    const a = S.assign[id];
+    const a = A.assign[id];
     if (!a) return { txt: '…', color: themeColor('--mid'), sort: 1e9 };
     return { txt: a[0] + a[1], color: groupColor(a[0], comp.groups), sort: comp.groups.indexOf(a[0]) * 1000 + a[1] };
   };
@@ -383,7 +576,7 @@ function renderRoster() {
   document.getElementById('countTxt').textContent = up.length + (asleep ? ` · ${asleep} asleep` : '');
   document.getElementById('qrBigCount').textContent = `${up.length} ${up.length === 1 ? 'phone' : 'phones'} joined`;
   document.getElementById('groupCounts').textContent =
-    comp.groups.map(g => `${g} ${up.filter(r => S.assign[r.id] && S.assign[r.id][0] === g).length}`).join(' · ');
+    comp.groups.map(g => `${g} ${up.filter(r => A.assign[r.id] && A.assign[r.id][0] === g).length}`).join(' · ');
   document.getElementById('rosterBody').innerHTML = rows.length ? rows.map(({ id, p, l }) => `
     <tr class="${awake(p) ? '' : 'asleep'}" data-id="${id}">
       <td><span class="swatch" style="background:${l.color}"></span>${l.txt}</td>
@@ -418,6 +611,8 @@ function groupAtLetter(ev) {
 
 // Click a group's letter to mute / unmute it (works while playing, too)
 function toggleMute(g) {
+  userActed = true;
+  claimLeadership(true);
   const m = new Set(S.muted || []);
   m.has(g) ? m.delete(g) : m.add(g);
   S.muted = [...m];
@@ -487,15 +682,20 @@ loadDurations(comp.sounds.map(scoreURL));
 requestAnimationFrame(renderLoop);
 // conductor.html?group=<folder> opens that piece (listed or not), in the same
 // room. Otherwise the room keeps the piece the broker remembers, or, if it has
-// none (a new room), opens on the first piece of the list.
+// none (a new room), opens on the first piece of the list without overwriting
+// an existing room.
 const startGroup = params.get('group');
 if (startGroup) {
+  userActed = true;
+  claimLeadership(true);
   loadGroup(startGroup.trim());
   params.delete('group'); // a reload keeps whatever piece is playing by then
   history.replaceState(null, '', `${location.pathname}?${params}`);
 }
-Promise.all([loadPieceIndex(), new Promise(r => setTimeout(r, 1500))]).then(([pieces]) => {
+loadPieceIndex().then(pieces => {
   PIECES = pieces;
   refreshUI();
-  if (!startGroup && !S.score && !S.source && PIECES.length) loadGroup(PIECES[0].path);
+  if (booted && isActive() && !startGroup && !sawRetainedState && !S.score && !S.source && !roomHasLivePhones() && PIECES.length) {
+    loadGroup(PIECES[0].path, { publish: false });
+  }
 });

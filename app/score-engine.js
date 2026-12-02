@@ -414,8 +414,12 @@ function layerOffset(L, drift, rank, t, spread) {
 
 // Position in the buffer: wraps around for a loop, stops at the end otherwise
 function layerPos(L, drift, rank, t, dur, spread) {
+  if (!(dur > 0)) return 0;
   const p = layerOffset(L, drift, rank, t, spread);
-  return L.loop === false ? Math.min(Math.max(p, 0), dur) : ((p % dur) + dur) % dur;
+  if (!isFinite(p)) return 0;
+  if (L.loop === false) return Math.min(Math.max(p, 0), dur);
+  const w = ((p % dur) + dur) % dur;
+  return w >= dur ? 0 : w;
 }
 
 // Score time at which the phone of rank k reaches the end of a one-shot's file
