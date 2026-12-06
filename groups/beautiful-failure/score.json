@@ -303,8 +303,8 @@
       "play": "xiaxueyi00-eng/C10-S05-sci-fi-ambient_FAV",
       "loop": true,
       "ratio": 1.06,
-      "fade": 5,
-      "level": 0.75
+      "fade": 3,
+      "level": 1.0
     },
     {
       "at": "4:35",
