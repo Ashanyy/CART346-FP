@@ -43,9 +43,10 @@ function scheduleLayers(ctx, comp, { group, rank, st, at, smooth, fade, override
     src.connect(gain).connect(destination);
 
     // Drift (inside the group) + spread (across groups) → playback rate,
-    // following the curves exactly (steps and ramps)
+    // following the curves exactly (steps and ramps); clamp > 0 so extreme
+    // negative drift on high-rank phones never stalls Web Audio.
     const rc = rateCurve(L, drift, rank, comp.spread);
-    const rate = v => 1 + v;
+    const rate = v => Math.max(0.01, 1 + v);
     src.playbackRate.setValueAtTime(rate(valueAt(rc, t0)), c0);
     scheduleCurve(src.playbackRate, rc.filter(p => p.t > t0), c, rate);
 

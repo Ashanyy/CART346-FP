@@ -19,11 +19,13 @@ const CALIB_GAP   = 500;  // ms between phones during level calibration
 function topics(room) {
   const b = `${TOPIC_BASE}/${room}`;
   return {
-    state:    `${b}/state`,    // retained: the whole piece, as one message
-    ping:     `${b}/ping`,     // performer → conductor clock request
+    state:     `${b}/state`,     // retained: piece & transport state (never touched on phone join)
+    assign:    `${b}/assign`,    // retained: phone group assignments (lightweight, separate from state)
+    conductor: `${b}/conductor`, // conductor leadership probe / heartbeat / takeover
+    ping:      `${b}/ping`,      // performer → conductor clock request
     pong: id => `${b}/pong/${id}`,
-    presence: `${b}/presence`, // performer heartbeat (roster)
-    calib:    `${b}/calib`,    // conductor → performers: test-sound round, one phone at a time
+    presence:  `${b}/presence`,  // performer heartbeat (roster)
+    calib:     `${b}/calib`,     // conductor → performers: test-sound round, one phone at a time
   };
 }
 

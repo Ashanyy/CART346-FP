@@ -26,7 +26,10 @@ let trimMs = +(store.get('c04e-trim') || 0); // manual latency trim, + = play ea
 let client = null;
 let ctx = null, master = null;
 let scoreBus = null; // the score's sounds go through here, so the conductor can mute a group
-let state = null;   // latest state message from the conductor
+let state = null;    // latest piece/transport state message from T.state
+let assignMap = null; // latest phone group assignments from T.assign
+let stateRev = -1;
+let assignRev = -1;
 let joined = false;
 let lastPong = 0;
 
@@ -128,7 +131,19 @@ function compiledFor(S) {
   return compiled.comp;
 }
 
-function myAssign(S) { return (S.assign && S.assign[myId]) || null; }
+// A phone that is already playing keeps its place even if a list of assignments
+// arrives without it (the conductor reloaded, the broker lost the list): only
+// the conductor's Stop, or a new place, may interrupt it.
+function myAssign(S) {
+  const a = assignMap ? assignMap[myId] : (S && S.assign && S.assign[myId]);
+  if (a) return a;
+  return run && S && S.playing && S.epoch === run.epoch ? [run.group, run.rank] : null;
+}
+function assignEqual(a, b) {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  return a[0] === b[0] && a[1] === b[1];
+}
 function isMuted(S) { const a = myAssign(S); return !!(a && S.muted && S.muted.includes(a[0])); }
 
 let missingMine = []; // URLs of this phone's sounds that couldn't be loaded
@@ -138,8 +153,12 @@ async function applyScore(S) {
   const a = myAssign(S);
   if (!a) { stopScore(0); return; }
   const [group, rank] = a;
-  const mine = comp.layers.filter(L => L.group === group);
   scoreBus.gain.setTargetAtTime(isMuted(S) ? 0 : 1, ctx.currentTime, 0.05);
+
+  const key = [S.epoch, group, rank, JSON.stringify(S.overrides || [])].join('|');
+  if (run && run.key === key && missingMine.length === 0) { run.S = S; return; }
+
+  const mine = comp.layers.filter(L => L.group === group);
 
   // Play whatever loaded: a missing file (a typo in the score, or not pushed
   // to the repo yet) silences only its own sound, and shows in the status
@@ -148,7 +167,6 @@ async function applyScore(S) {
   if (state !== S) return;
   missingMine = urls.filter((u, i) => got[i].status === 'rejected');
 
-  const key = [S.epoch, group, rank, JSON.stringify(S.overrides || [])].join('|');
   if (run && run.key === key) { run.S = S; return; }
   scheduleScore(S, comp, group, rank, key, !!(run && run.epoch === S.epoch));
 }
@@ -163,22 +181,32 @@ function scheduleScore(S, comp, group, rank, key, smooth) {
   const c   = t => at + (t - st);               // score time → context time
   const fade = smooth ? 0.03 : 0.005;
 
-  if (run) fadeOutNodes(run.nodes, at, fade);
-
   // The group's effect chain. Kept while the same piece plays in the same
   // group (re-seats, drift overrides), so reverb and echo tails carry on.
   const chainKey = [S.epoch, group, JSON.stringify(comp.effects[group] || [])].join('|');
   let chain = run && run.chainKey === chainKey ? run.chain : null;
+  let builtNewChain = false;
   if (!chain) {
-    if (run) retireChain(ctx, run.chain, at + fade);
     chain = buildChain(ctx, comp.effects[group], scoreBus);
+    builtNewChain = true;
   }
-  scheduleChain(chain, st, at, c);
+  let nodes;
+  try {
+    scheduleChain(chain, st, at, c);
+    nodes = scheduleLayers(ctx, comp, {
+      group, rank, st, at, smooth, fade, overrides: S.overrides,
+      bufferFor: L => bufferNow(scoreURL(S, L.sound)), destination: chain.input,
+    });
+  } catch (e) {
+    if (builtNewChain) chain.dispose();
+    console.error('scheduleScore failed, keeping current playback:', e);
+    return;
+  }
 
-  const nodes = scheduleLayers(ctx, comp, {
-    group, rank, st, at, smooth, fade, overrides: S.overrides,
-    bufferFor: L => bufferNow(scoreURL(S, L.sound)), destination: chain.input,
-  });
+  if (run) {
+    fadeOutNodes(run.nodes, at, fade);
+    if (builtNewChain) retireChain(ctx, run.chain, at + fade);
+  }
   run = { key, epoch: S.epoch, nodes, seatK: at - ts / 1000, S, comp, group, rank, chain, chainKey };
 }
 
@@ -229,7 +257,9 @@ function sendPresence() {
     id: myId, rtt: minRtt, jitter,
     lat: ctx ? ((ctx.outputLatency || ctx.baseLatency || 0) * 1000) : null,
     ready: state ? scoreURLs(state).every(u => ready.has(u)) : false,
-    assign: state ? myAssign(state) : null,
+    assign: myAssign(state),
+    playing: !!(state && state.playing),
+    epoch: state ? state.epoch : null,
   }));
 }
 
@@ -238,7 +268,7 @@ function connect() {
     topic: T.presence, payload: JSON.stringify({ id: myId, gone: true }), qos: 0, retain: false,
   });
   client.on('connect', () => {
-    client.subscribe([T.state, T.pong(myId), T.calib]);
+    client.subscribe([T.state, T.assign, T.pong(myId), T.calib]);
     // Burst of pings for a quick first estimate
     for (let i = 0; i < 15; i++) setTimeout(sendPing, i * 120);
     sendPresence();
@@ -250,8 +280,24 @@ function connect() {
     const m = safeParse(buf);
     if (!m) return;
     if (topic === T.pong(myId)) return onPong(m);
+    if (topic === T.assign) {
+      if (m.v !== 2) return;
+      if (typeof m.rev === 'number' && m.rev < assignRev) return;
+      if (typeof m.rev === 'number') assignRev = m.rev;
+      const prevA = myAssign(state);
+      assignMap = (m.assign && typeof m.assign === 'object') ? m.assign : {};
+      const nextA = myAssign(state);
+      // If another phone joined and our own [group, rank] is unchanged, do NOT
+      // touch scheduling or Web Audio at all.
+      // Not in the list: report now, so the conductor puts us (back) in it
+      if (!assignMap[myId]) sendPresence();
+      if (assignEqual(prevA, nextA)) return;
+      return applyState();
+    }
     if (topic === T.state) {
       if (m.v !== 2) return;
+      if (typeof m.rev === 'number' && m.rev < stateRev) return;
+      if (typeof m.rev === 'number') stateRev = m.rev;
       state = m;
       // Start downloading the whole score's sounds
       scoreURLs(m).forEach(u => getBufferURL(u).catch(() => {}));
