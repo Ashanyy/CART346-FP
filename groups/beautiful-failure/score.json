@@ -255,15 +255,6 @@
       "level": 0.6
     },
     {
-      "at": "3:40",
-      "groups": "CD",
-      "play": "xiaxueyi00-eng/Wind",
-      "loop": true,
-      "ratio": 1.0,
-      "fade": 10,
-      "level": 0.35
-    },
-    {
       "at": "3:43",
       "groups": "C",
       "play": "xiaxueyi00-eng/C10-S01-Footsteps",
@@ -386,16 +377,7 @@
       "loop": true,
       "ratio": 1.0,
       "fade": 5,
-      "level": 0.5
-    },
-    {
-      "at": "5:30",
-      "groups": "CD",
-      "play": "xiaxueyi00-eng/Wind",
-      "loop": true,
-      "ratio": 1.0,
-      "fade": 10,
-      "level": 0.2
+      "level": 0.7
     },
     {
       "at": "6:05",
