@@ -5,7 +5,7 @@ Theme: Beautiful Failure
 Members: Xueyi Xia, Aran Scherzer, Ashany Sithat
 ## Program note
 
-Fractured Time explores the beauty of imperfection through broken sounds and irregular rhythms. Instead of seeing failure as something bad we see unexpected changes and unstable moments as part of the creative process. By combining overlapping sound, reoetition and silence we create a changing soundscape that makes us experience time differently.We invite the audience to discover unexpected connections between sounds and find beauty in chaos.
+Fractured Time explores the beauty of imperfection through broken sounds and irregular rhythms. Instead of seeing failure as something bad we see unexpected changes and unstable moments as part of the creative process. By combining overlapping sound, repetition and silence we create a changing soundscape that makes us experience time differently.After the climactic point, these abstract and noise components from these “meditative” soundbites will retransform itself into a soothing drone noise-like finale; creating a circle-back moment. We invite the audience to discover unexpected connections between sounds and find beauty in chaos.
 
 ## Sounds
 
