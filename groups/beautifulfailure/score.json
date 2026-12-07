@@ -253,6 +253,12 @@
       "level": 0.6
     },
     {
+      "at": "3:40",
+      "groups": "AB",
+      "stop": "xiaxueyi00-eng/C10-S03-rain",
+      "fade": 10
+    },
+    {
       "at": "3:43",
       "groups": "C",
       "play": "xiaxueyi00-eng/C10-S01-Footsteps",
